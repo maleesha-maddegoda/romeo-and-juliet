@@ -1,0 +1,300 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root, .light {
+    --bg-primary: #FFFFFF;
+    --text-primary: #222222;
+    --text-heading: #222222;
+    --text-muted: #666666;
+    --card-bg: #FFFFFF;
+    --border-color: #D9D9D9;
+    --accent-pink: #FF2E93;
+  }
+
+  .dark {
+    --bg-primary: #050505;
+    --text-primary: #FFFFFF;
+    --text-heading: #FFFFFF;
+    --text-muted: #A1A1AA;
+    --card-bg: #141418;
+    --border-color: rgba(255, 46, 147, 0.2);
+    --accent-pink: #FF2E93;
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    transition: background-color 0.25s ease, color 0.25s ease;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  /* Light mode global palette enforcement */
+  .light {
+    color-scheme: light;
+    background-color: #FFFFFF;
+    color: #222222;
+  }
+  .light h1, .light h2, .light h3, .light h4, .light h5, .light h6 {
+    color: #222222;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0a0a0a;
+  }
+  .light ::-webkit-scrollbar-track {
+    background: #FFFFFF;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #333333;
+    border-radius: 4px;
+    transition: background 0.2s ease;
+  }
+  .light ::-webkit-scrollbar-thumb {
+    background: #D9D9D9;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #FF1493;
+    box-shadow: 0 0 10px #FF1493;
+  }
+
+  /* Utility to completely hide horizontal scrollbar across all browsers */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* =========================================================================
+   1. GLOBAL INTERACTIVE BUTTON & CLICK COMPRESSION SYSTEM
+   ========================================================================= */
+
+/* Universal tactile click response */
+button,
+a[role="button"],
+.interactive-btn {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.15s cubic-bezier(0.2, 0, 0.2, 1),
+              box-shadow 0.25s cubic-bezier(0.2, 0, 0.2, 1),
+              background-color 0.2s ease,
+              border-color 0.2s ease,
+              color 0.2s ease;
+}
+
+button:active:not(:disabled),
+a[role="button"]:active:not(:disabled),
+.interactive-btn:active:not(:disabled) {
+  transform: scale(0.96) !important;
+}
+
+/* Specific animated button classes */
+.btn-magnetic {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.25s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.btn-magnetic:hover {
+  transform: translateY(-2px);
+}
+
+.btn-magnetic:active {
+  transform: translateY(1px) scale(0.96);
+}
+
+/* Shimmer light sweep on primary CTAs */
+.btn-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-shimmer::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    60deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.25) 50%,
+    transparent 70%
+  );
+  transform: translateX(-100%);
+  pointer-events: none;
+}
+
+.btn-shimmer:hover::after {
+  animation: shimmer-sweep 1.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes shimmer-sweep {
+  0% { transform: translateX(-100%) rotate(15deg); }
+  100% { transform: translateX(100%) rotate(15deg); }
+}
+
+/* =========================================================================
+   2. GLOWING NEON UTILITIES & SHADOWS
+   ========================================================================= */
+
+.text-neon-pink {
+  color: #FF1493;
+  text-shadow: 0 0 10px rgba(255, 20, 147, 0.6), 0 0 20px rgba(255, 79, 163, 0.35);
+}
+
+.border-neon-pink {
+  border-color: #FF1493;
+  box-shadow: 0 0 15px rgba(255, 20, 147, 0.35);
+}
+
+.shadow-neon-glow {
+  box-shadow: 0 0 25px rgba(255, 20, 147, 0.4);
+}
+
+.shadow-neon-pink-sm {
+  box-shadow: 0 0 15px rgba(255, 20, 147, 0.35);
+}
+
+.shadow-neon-pink-lg {
+  box-shadow: 0 0 40px rgba(255, 20, 147, 0.65), 0 0 80px rgba(255, 79, 163, 0.35);
+}
+
+.shadow-romeo-glow {
+  box-shadow: 0 0 30px rgba(255, 20, 147, 0.28), inset 0 0 15px rgba(255, 20, 147, 0.15);
+}
+
+.shadow-juliet-glow {
+  box-shadow: 0 0 35px rgba(255, 79, 163, 0.45), 0 0 70px rgba(255, 20, 147, 0.25);
+}
+
+/* =========================================================================
+   3. GLASSMORPHISM & THEME BACKGROUNDS
+   ========================================================================= */
+
+.glass-dark,
+.dark .glass-dark {
+  background: rgba(10, 10, 12, 0.9);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 20, 147, 0.2);
+}
+
+.glass-light,
+.light .glass-light {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 20, 147, 0.18);
+}
+
+/* Subtle glowing aura cards */
+.aura-card {
+  position: relative;
+  transition: transform 0.35s cubic-bezier(0.2, 0, 0.2, 1),
+              box-shadow 0.35s cubic-bezier(0.2, 0, 0.2, 1),
+              border-color 0.35s ease;
+}
+
+.aura-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.4), 0 0 25px rgba(255, 20, 147, 0.35);
+}
+
+/* Gradient text */
+.gradient-text-pink {
+  background: linear-gradient(135deg, #FFFFFF 0%, #FF69B4 50%, #FF1493 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.light .gradient-text-pink {
+  background: linear-gradient(135deg, #111111 0%, #D10074 50%, #FF1493 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* =========================================================================
+   4. FORM INPUTS & FOCUS AURA
+   ========================================================================= */
+
+input, textarea, select {
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+input:focus, textarea:focus, select:focus {
+  border-color: #FF1493 !important;
+  box-shadow: 0 0 15px rgba(255, 20, 147, 0.35), inset 0 0 5px rgba(255, 20, 147, 0.1) !important;
+}
+
+/* =========================================================================
+   5. KEYFRAME ANIMATIONS (BADGES, HEARTS, PULSE)
+   ========================================================================= */
+
+@keyframes badge-bounce {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.4); }
+  65% { transform: scale(0.9); }
+  85% { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+
+.animate-badge-pop {
+  animation: badge-bounce 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes heart-burst {
+  0% { transform: scale(1); }
+  30% { transform: scale(1.45); filter: drop-shadow(0 0 15px #FF1493); }
+  60% { transform: scale(0.85); }
+  85% { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+
+.animate-heart-pop {
+  animation: heart-burst 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes float-mini-heart {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) scale(0.8);
+  }
+  50% {
+    opacity: 0.9;
+    transform: translate(var(--tw-translate-x, -10px), -25px) scale(1.2);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--tw-translate-x, -15px), -50px) scale(0.5);
+  }
+}
+
+.floating-heart-particle {
+  animation: float-mini-heart 0.8s ease-out forwards;
+  pointer-events: none;
+}
+
+/* Reduced motion compliance */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "name": "romeo-and-juliet-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Romeo & Juliet Luxury E-Commerce Monorepo with separated Frontend, Backend, and Database",
+  "scripts": {
+    "dev": "npm --prefix frontend run dev",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "dev:backend": "npm --prefix backend run dev",
+    "build:frontend": "npm --prefix frontend run build",
+    "build:backend": "npm --prefix backend run build",
+    "build": "npm run build:frontend && npm run build:backend",
+    "install:frontend": "npm --prefix frontend install",
+    "install:backend": "npm --prefix backend install",
+    "install:all": "npm run install:frontend && npm run install:backend"
+  },
+  "keywords": [
+    "react",
+    "vite",
+    "express",
+    "typescript",
+    "luxury-ecommerce"
+  ],
+  "author": "",
+  "license": "ISC"
+}
