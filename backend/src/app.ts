@@ -1,6 +1,7 @@
 import express from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
+import rateLimit from 'express-rate-limit';
 import routes from './routes';
 import { errorHandler } from './middleware/errorHandler';
 import { config } from './config';
@@ -8,17 +9,27 @@ import { config } from './config';
 export const createApp = () => {
   const app = express();
 
-  app.use(helmet());
+  app.set('trust proxy', 1);
+
+  app.use(
+    helmet({
+      crossOriginResourcePolicy: { policy: 'cross-origin' },
+    })
+  );
 
   app.use(
     cors({
       origin: (origin, callback) => {
         if (!origin) return callback(null, true);
 
-        const defaultLocalOrigins = ['http://localhost:5173', 'http://127.0.0.1:5173'];
-        const allowed = [...config.allowedOrigins, ...defaultLocalOrigins];
+        const devOrigins =
+          config.nodeEnv !== 'production' ? ['http://localhost:5173', 'http://127.0.0.1:5173'] : [];
+        const allowed = [...config.allowedOrigins, ...devOrigins];
 
-        if (allowed.includes(origin) || origin.endsWith('.vercel.app')) {
+        if (
+          allowed.includes(origin) ||
+          (config.allowVercelPreviews && /^https:\/\/[a-z0-9-]+\.vercel\.app$/i.test(origin))
+        ) {
           return callback(null, true);
         }
 
@@ -27,6 +38,14 @@ export const createApp = () => {
       credentials: true,
     })
   );
+
+  const apiLimiter = rateLimit({
+    windowMs: 15 * 60 * 1000,
+    max: 300,
+    standardHeaders: true,
+    legacyHeaders: false,
+    message: { success: false, message: 'Too many requests. Please try again later.' },
+  });
 
   app.use(express.json({ limit: '5mb' }));
   app.use(express.urlencoded({ extended: true, limit: '5mb' }));
@@ -38,7 +57,7 @@ export const createApp = () => {
     });
   });
 
-  app.use('/api', routes);
+  app.use('/api', apiLimiter, routes);
 
   app.use(errorHandler);
 

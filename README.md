@@ -1,26 +1,31 @@
 <div align="center">
 
-# 🌹 ROMEO & JULIET
+<img src="frontend/public/logo-icon.png" alt="Romeo & Juliet Emblem" width="84" />
+
+# ROMEO & JULIET
 ### *The Luxury Romance & Gifting Atelier*
 
 <p align="center">
-  <strong>An ultra-luxurious, full-stack romantic e-commerce web platform curated for lovers.</strong><br>
-  Featuring dedicated collections for him (<em>Romeo</em>) and for her (<em>Juliet</em>), dark glassmorphic design, and instant checkout.
+  <strong>A production-ready, full-stack luxury e-commerce platform curated for couples.</strong><br />
+  Featuring dedicated collections for him (<em>Romeo</em>) and for her (<em>Juliet</em>), full-screen glassmorphic auth, instant checkout, and an admin management atelier.
 </p>
 
-[![React](https://img.shields.io/badge/React-18.3.1-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://reactjs.org/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.6-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![Vite](https://img.shields.io/badge/Vite-5.4-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev/)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.4-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
-[![Express](https://img.shields.io/badge/Express-4.21-000000?style=for-the-badge&logo=express&logoColor=white)](https://expressjs.com/)
-[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Cloud_Ready-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)](https://www.postgresql.org/)
-[![License](https://img.shields.io/badge/License-ISC-FF2E93?style=for-the-badge)](LICENSE)
+[![React](https://img.shields.io/badge/React-18.3-61DAFB?style=for-the-badge&logo=react&logoColor=000000)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.6-3178C6?style=for-the-badge&logo=typescript&logoColor=FFFFFF)](https://www.typescriptlang.org/)
+[![Vite](https://img.shields.io/badge/Vite-5.4-646CFF?style=for-the-badge&logo=vite&logoColor=FFFFFF)](https://vitejs.dev/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.4-06B6D4?style=for-the-badge&logo=tailwind-css&logoColor=FFFFFF)](https://tailwindcss.com/)
+[![Express](https://img.shields.io/badge/Express-4.21-111111?style=for-the-badge&logo=express&logoColor=FFFFFF)](https://expressjs.com/)
+[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Cloud_Ready-4169E1?style=for-the-badge&logo=postgresql&logoColor=FFFFFF)](https://www.postgresql.org/)
+[![JWT](https://img.shields.io/badge/Auth-JWT_%2B_Bcrypt-FF2E93?style=for-the-badge&logo=jsonwebtokens&logoColor=FFFFFF)](https://jwt.io/)
 
-[Explore Features](#-key-features) •
+[Features](#-key-features) •
+[Tech Stack](#-tech-stack) •
+[Security](#-security-architecture) •
 [Architecture](#-project-architecture) •
 [Quick Start](#-quick-start) •
-[Demo Accounts](#-demo-accounts) •
-[API Reference](#-api-endpoints)
+[Cloud Hosting](#-cloud-deployment-vercel--render--postgresql) •
+[API Reference](#-api-reference) •
+[Demo Accounts](#-demo-accounts)
 
 </div>
 
@@ -30,37 +35,38 @@
 
 <table>
   <tr>
-    <td width="50%">
+    <td width="50%" valign="top">
       <h3>🌹 Dual Curated Collections</h3>
       <ul>
-        <li><strong>For Your Romeo:</strong> Sartorial fashion, luxury watches, leather goods, grooming suites, and tech accessories.</li>
-        <li><strong>For Your Juliet:</strong> Mulberry silk gowns, fine jewelry, quilted lambskin handbags, and preserved everlasting roses.</li>
+        <li><strong>For Your Romeo (8 Categories):</strong> Tailored menswear, sapphire chronographs, sterling silver cuffs, sandalwood grooming, Italian leather goods, footwear, and lifestyle tech.</li>
+        <li><strong>For Your Juliet (8 Categories):</strong> Mulberry silk gowns, 18K rose gold jewelry, quilted lambskin handbags, botanical skincare, watches, stilettos, and preserved roses.</li>
+        <li><strong>32 Bespoke Products:</strong> Two curated luxury items per category with custom product photography and variant selectors.</li>
       </ul>
     </td>
-    <td width="50%">
-      <h3>🔐 Glassmorphism Auth Gating</h3>
+    <td width="50%" valign="top">
+      <h3>🔐 Editorial Auth &amp; Role Routing</h3>
       <ul>
-        <li>Dark moody aesthetic with floating romantic neon pink particles.</li>
-        <li>Dual-column editorial story layout (<em>"Begin Your Beautiful Story"</em>).</li>
-        <li>Full route-level protection, redirect memory, and token simulation.</li>
+        <li><strong>Unified Widescreen Backdrop:</strong> Borderless candlelit couple &amp; atelier photography flowing seamlessly behind the frosted-glass auth card.</li>
+        <li><strong>Role-Aware Redirects:</strong> Admins automatically land on <code>/admin</code>; customers are routed to the storefront with open-redirect protection.</li>
+        <li><strong>Synchronized Light &amp; Dark Modes:</strong> Pre-paint theme initialization with smooth 320ms cross-fade transitions across all UI surfaces.</li>
       </ul>
     </td>
   </tr>
   <tr>
-    <td width="50%">
-      <h3>⚡ Instant Checkout &amp; Modals</h3>
+    <td width="50%" valign="top">
+      <h3>⚡ Instant Checkout &amp; Gift Experience</h3>
       <ul>
-        <li>One-click <strong>Buy Now</strong> modal with variant &amp; size selectors.</li>
-        <li>Sliding mini-cart drawer with live item counters.</li>
-        <li>Custom handwritten gift notes &amp; wax seal packaging options.</li>
+        <li><strong>Buy Now Modal &amp; Cart Drawer:</strong> Multi-step express checkout with size/variant selection and live bag counters.</li>
+        <li><strong>Bespoke Gifting Options:</strong> Velvet box &amp; wax-seal gift wrapping with personalized romantic notes.</li>
+        <li><strong>Concierge &amp; Wishlist:</strong> Real-time wishlist management and dedicated concierge inquiry submission.</li>
       </ul>
     </td>
-    <td width="50%">
-      <h3>👑 Admin Management Suite</h3>
+    <td width="50%" valign="top">
+      <h3>👑 Admin Management Atelier</h3>
       <ul>
-        <li>Live sales metrics &amp; store activity overview.</li>
-        <li>Full CRUD product management across Romeo &amp; Juliet categories.</li>
-        <li>Real-time order status tracking &amp; concierge inquiry inbox.</li>
+        <li><strong>Executive KPI Overview:</strong> Real-time revenue, pending order counts, collection breakdown, and unread concierge inquiries.</li>
+        <li><strong>Full Inventory CRUD:</strong> Create, edit, search, filter, delete, and reset catalog items across Romeo &amp; Juliet collections.</li>
+        <li><strong>Fulfillment Workflow:</strong> Update order statuses (<code>Pending</code>, <code>Gift Wrapping</code>, <code>Out for Delivery</code>, <code>Delivered</code>) and manage inquiries.</li>
       </ul>
     </td>
   </tr>
@@ -68,41 +74,73 @@
 
 ---
 
-## 🏛 Project Architecture
+## 🧩 Tech Stack
 
-The project is structured as a clean, separated fullstack monorepo:
+| Layer | Technologies | Deployment Target |
+| :--- | :--- | :--- |
+| **Frontend** | React 18, TypeScript, Vite 5, Tailwind CSS, Framer Motion, React Router v7, Lucide Icons | **Vercel** (`frontend/`) |
+| **Backend** | Node.js, Express 4, TypeScript, `pg` Pool, `jsonwebtoken`, `bcryptjs`, `zod`, `helmet`, `express-rate-limit` | **Render** (`backend/`) |
+| **Database** | PostgreSQL (ANSI SQL schema + automated startup schema/seed initialization + in-memory dev fallback) | **Neon / Supabase** (`database/`) |
 
+```mermaid
+flowchart LR
+    Client["Vercel · React + Vite + Tailwind"] -->|HTTPS + Bearer JWT| API["Render · Express + TypeScript"]
+    API -->|SSL Parameterized SQL| DB[("Neon / Supabase · PostgreSQL")]
 ```
-project/
-├── 🌐 frontend/                  # React 18 + TypeScript + Vite + Tailwind CSS
+
+---
+
+## 🛡️ Security Architecture
+
+Built with defense-in-depth across client routing, API validation, and database access:
+
+* **JWT & Password Hardening**: `HS256` algorithm pinning on `jwt.sign` / `jwt.verify`, strict payload type validation, `bcryptjs` password hashing (`10` salt rounds), and fail-fast `JWT_SECRET` enforcement in production.
+* **Role-Based Access Control**: Protected routes enforce `requireAuth` and `requireAdmin`, rejecting unauthenticated requests (`401`) and non-admin tokens (`403`).
+* **Strict Schema Validation**: Every request body is validated via strict `zod` schemas (no `.passthrough()`), length limits, and image URL scheme checks blocking `javascript:` or non-image payloads.
+* **HTTP & Traffic Protection**: `helmet` security headers, explicit `CLIENT_URL` CORS allowlisting, production error-stack masking, `express-rate-limit` on auth/orders/inquiries, and `sanitizeRedirectPath` against open redirects.
+* **Zero Production Auth Bypass**: Offline demo fallback and plaintext demo credentials are gated strictly behind `import.meta.env.DEV` and stripped from production bundles.
+
+---
+
+## 🏛️ Project Architecture
+
+```text
+romeo-and-juliet/
+├── frontend/                     # React 18 + Vite + Tailwind CSS Client
+│   ├── public/
+│   │   ├── images/               # Curated product, model & editorial photography
+│   │   ├── Logo.jpg
+│   │   └── logo-icon.png
 │   ├── src/
-│   │   ├── components/        # Reusable UI (Navbar, BrandLogo, ProductCard, Modals)
-│   │   ├── context/           # React Context (Auth, Cart, Products, StoreData, Theme)
-│   │   ├── data/              # 32 Curated Products across 16 Categories (products.ts)
-│   │   ├── pages/             # Pages (Home, Romeo, Juliet, ProductDetail, Auth, Admin)
-│   │   ├── types.ts           # Central TypeScript types & interfaces
-│   │   └── App.tsx            # Main application router with ProtectedRoute gating
-│   ├── public/images/         # High-resolution product & editorial photography
-│   └── vite.config.ts         # Vite bundler configuration
+│   │   ├── components/           # Navbar, BrandLogo, ProductCard, QuickOrderModal, MiniCartDrawer
+│   │   ├── context/              # AuthContext, ProductContext, StoreDataContext, CartContext, ThemeContext
+│   │   ├── data/                 # 32 default catalog products (products.ts)
+│   │   ├── pages/                # AuthPage, HomePage, RomeoPage, JulietPage, ProductDetailPage, AdminPage
+│   │   ├── services/api.ts       # Fetch API wrapper with Bearer JWT & error normalization
+│   │   ├── utils/format.ts       # Currency formatting & sanitizeRedirectPath
+│   │   └── App.tsx               # Route guards, role redirects & layout orchestration
+│   ├── vercel.json               # SPA rewrite rules for Vercel
+│   └── .env.example
 │
-├── ⚙️ backend/                   # Node.js + Express + TypeScript REST API
+├── backend/                      # Node.js + Express + TypeScript REST API
 │   ├── src/
-│   │   ├── config/            # Environment & app configurations
-│   │   ├── controllers/       # Async handlers for Auth, Products, Orders, Inquiries
-│   │   ├── db/                # PostgreSQL connection pool, auto-schema & seed loader
-│   │   ├── middleware/        # JWT authentication, Zod validation, Helmet & error handler
-│   │   ├── routes/            # REST endpoints (/api/products, /api/auth, etc.)
-│   │   ├── services/          # PostgreSQL + in-memory fallback service layer
-│   │   └── server.ts          # Express server entry point
-│   └── package.json           # Backend dependencies
+│   │   ├── config/index.ts       # Env config, CORS origins & production JWT checks
+│   │   ├── controllers/          # Async controllers (auth, product, order, inquiry)
+│   │   ├── db/index.ts           # PostgreSQL pool, auto DDL & initial seed loader
+│   │   ├── middleware/           # JWT auth, Zod validation, centralized error handler
+│   │   ├── routes/               # Rate-limited REST endpoints under /api
+│   │   ├── services/             # Parameterized PostgreSQL + dev in-memory services
+│   │   ├── app.ts                # Express app setup (Helmet, CORS, rate limiters)
+│   │   └── server.ts             # Server entry point
+│   └── .env.example
 │
-├── 🗄️ database/                  # Relational Database Schemas & Seed Data
-│   ├── schema.sql             # Full ANSI SQL DDL (Users, Categories, Products, Orders)
-│   ├── seeds/
-│   │   └── seed.sql          # Seed data for demo accounts and 32 luxury products
-│   └── README.md             # ER diagrams and PostgreSQL / SQLite / MySQL setup
+├── database/                     # Database Schemas & Seeds
+│   ├── schema.sql                # Full DDL (users, categories, products, orders, order_items, inquiries)
+│   ├── seeds/seed.sql            # Bcrypt-hashed demo users, categories & 32 products
+│   └── README.md                 # ER diagrams & database documentation
 │
-└── 📦 package.json               # Root monorepo script runner
+├── render.yaml                   # Render Web Service deployment blueprint
+└── package.json                  # Root monorepo workspace scripts
 ```
 
 ---
@@ -110,115 +148,113 @@ project/
 ## 🚀 Quick Start
 
 ### 1. Prerequisites
-- **Node.js** v18+ 
-- **npm** v9+
+* **Node.js** v18+ and **npm** v9+
+* *(Optional)* **PostgreSQL** connection string (`DATABASE_URL`). If omitted locally, the backend runs smoothly using its built-in in-memory datastore.
 
-### 2. Installation
-From the root directory, install dependencies:
+### 2. Install Dependencies
 ```bash
-# Install frontend dependencies
-npm run install:frontend
-
-# Install backend dependencies
-npm run install:backend
+npm run install:all
 ```
 
-### 3. Running Locally
-
-#### Run Frontend (Client)
+### 3. Configure Environment Variables
+Create `.env` files from the examples:
 ```bash
+cp backend/.env.example backend/.env
+cp frontend/.env.example frontend/.env
+```
+
+### 4. Run Locally
+Start both servers in separate terminals:
+```bash
+# Terminal 1 — Backend API (http://localhost:5000)
+npm run dev:backend
+
+# Terminal 2 — Frontend Client (http://localhost:5173)
 npm run dev:frontend
 ```
-> 🌐 The application will start at: **http://localhost:5173**
+> Health Check: `http://localhost:5000/api/health`
 
-#### Run Backend (API)
-```bash
-npm run dev:backend
-```
-> ⚙️ The API will start at: **http://localhost:5000**  
-> 🏥 Health Check: `http://localhost:5000/api/health`
-
-#### Build for Production
+### 5. Build for Production
 ```bash
 npm run build
 ```
-*(Compiles both the frontend into `frontend/dist/` and backend into `backend/dist/`).*
+
+---
+
+## ☁️ Cloud Deployment (Vercel + Render + PostgreSQL)
+
+### 1. Database (Neon or Supabase)
+1. Provision a free PostgreSQL database on [Neon](https://neon.tech/) or [Supabase](https://supabase.com/).
+2. Copy the SSL connection string (`DATABASE_URL`). On first boot, the backend automatically initializes all tables and seeds demo accounts + all 32 products.
+
+### 2. Backend API (Render)
+Deploy directly using [render.yaml](render.yaml) or create a **Web Service** with:
+* **Root Directory**: `backend`
+* **Build Command**: `npm run render-build` *(runs `npm install --include=dev && npm run build`)*
+* **Start Command**: `npm start`
+* **Environment Variables**:
+
+| Variable | Example Value | Required |
+| :--- | :--- | :--- |
+| `NODE_ENV` | `production` | Yes |
+| `PORT` | `10000` | Yes |
+| `JWT_SECRET` | `your-random-32-char-secret` | Yes (`>= 16` chars) |
+| `DATABASE_URL` | `postgresql://...sslmode=require` | Recommended |
+| `CLIENT_URL` | `https://your-app.vercel.app` | Yes |
+
+### 3. Frontend (Vercel)
+1. Import this repository on [Vercel](https://vercel.com/).
+2. Set **Root Directory** to `frontend` *(Framework Preset: `Vite`)* — [frontend/vercel.json](frontend/vercel.json) is already configured for SPA client routing.
+3. Add Environment Variable:
+   * `VITE_API_URL` = `https://<your-render-service>.onrender.com/api`
+4. Deploy and update `CLIENT_URL` in Render to match your live Vercel URL.
+
+---
+
+## 🔌 API Reference
+
+All endpoints are served under `/api`:
+
+| Group | Method &amp; Path | Auth | Description |
+| :--- | :--- | :--- | :--- |
+| **Health** | `GET /api/health` | Public | Service status &amp; active DB mode (`postgresql` / `in-memory`) |
+| **Auth** | `POST /api/auth/login` | Public | Authenticate with email/password &amp; issue HS256 JWT |
+| **Auth** | `POST /api/auth/register` | Public | Register a new customer account &amp; issue HS256 JWT |
+| **Auth** | `GET /api/auth/me` | Bearer JWT | Fetch current authenticated user profile |
+| **Products** | `GET /api/products` | Public | List products (`?collection=`, `?category=`, `?search=`) |
+| **Products** | `GET /api/products/:id` | Public | Get product by ID |
+| **Products** | `GET /api/products/slug/:slug` | Public | Get product by URL slug |
+| **Products** | `POST /api/products` | Admin JWT | Create a new product |
+| **Products** | `PUT /api/products/:id` | Admin JWT | Update an existing product |
+| **Products** | `DELETE /api/products/:id` | Admin JWT | Delete a product |
+| **Products** | `POST /api/products/reset` | Admin JWT | Restore default 32-item curated catalog |
+| **Orders** | `POST /api/orders` | Public | Submit a new order request |
+| **Orders** | `GET /api/orders` | Admin JWT | List all customer orders |
+| **Orders** | `GET /api/orders/:id` | Admin JWT | Get single order details |
+| **Orders** | `PATCH /api/orders/:id/status` | Admin JWT | Update order fulfillment status |
+| **Inquiries** | `POST /api/inquiries` | Public | Submit a concierge inquiry |
+| **Inquiries** | `GET /api/inquiries` | Admin JWT | List concierge inquiries |
+| **Inquiries** | `PATCH /api/inquiries/:id/status` | Admin JWT | Toggle inquiry status (`Unread` / `Resolved`) |
+| **Inquiries** | `DELETE /api/inquiries/:id` | Admin JWT | Delete an inquiry |
 
 ---
 
 ## 🔑 Demo Accounts
 
-For testing, use the following pre-configured credentials on the login screen:
+Use the following pre-seeded credentials on `/auth` for testing:
 
-| Role | Email | Password | Access Privileges |
-| :--- | :--- | :--- | :--- |
-| **🛍️ Demo Customer** | `customer@romeoandjuliet.lk` | `customer123` | Full shopping, wishlist, cart drawer & checkout |
-| **👑 Store Administrator** | `admin@romeoandjuliet.lk` | `admin123` | Admin dashboard (`/admin`), product & order management |
+| Role | Email | Password | Default Landing Route | Access Privileges |
+| :--- | :--- | :--- | :--- | :--- |
+| **🛍️ Customer** | `customer@romeoandjuliet.lk` | `customer123` | `/` | Storefront, collections, wishlist, cart &amp; checkout |
+| **👑 Administrator** | `admin@romeoandjuliet.lk` | `admin123` | `/admin` | Admin Management Atelier (products, orders &amp; inquiries) |
 
-> 💡 *You can also use the **Create Account** tab on the login screen to register any custom account.*
-
----
-
-## 🔌 API Endpoints
-
-The backend provides a structured RESTful API under the `/api` prefix:
-
-### 🔐 Authentication (`/api/auth`)
-- `POST /api/auth/login` — Authenticate user & return token
-- `POST /api/auth/register` — Register a new customer account
-- `GET  /api/auth/me` — Retrieve current authenticated user profile
-
-### 🛍️ Products (`/api/products`)
-- `GET    /api/products` — List all products (supports `?collection=`, `?category=`, `?search=`)
-- `GET    /api/products/:id` — Get product by ID
-- `GET    /api/products/slug/:slug` — Get product by URL slug
-- `POST   /api/products` — Create product *(Admin)*
-- `PUT    /api/products/:id` — Update product *(Admin)*
-- `DELETE /api/products/:id` — Delete product *(Admin)*
-
-### 📦 Orders (`/api/orders`)
-- `GET   /api/orders` — List customer orders
-- `POST  /api/orders` — Place a new luxury gift order
-- `PATCH /api/orders/:id/status` — Update order delivery status *(Admin)*
-
-### 💌 Inquiries (`/api/inquiries`)
-- `GET   /api/inquiries` — List concierge customer inquiries
-- `POST  /api/inquiries` — Submit concierge inquiry
-- `PATCH /api/inquiries/:id/status` — Mark inquiry Unread / Resolved *(Admin)*
-
----
-
-## 🗄️ Database & Cloud Deployment (Vercel + Render + PostgreSQL)
-
-The platform is engineered for zero-friction cloud hosting:
-
-| Layer | Recommended Platform | Tech Stack |
-| :--- | :--- | :--- |
-| **Frontend** | **Vercel** | React 18, TypeScript, Vite, Tailwind CSS (`frontend/`) |
-| **Backend** | **Render** | Node.js, Express, TypeScript, JWT, Bcrypt, Zod, Helmet (`backend/`) |
-| **Database** | **Neon / Supabase** | Managed PostgreSQL (`DATABASE_URL` auto-creates tables & seeds data on boot) |
-
-### Deploying to Render (Backend) & Vercel (Frontend)
-1. **PostgreSQL:** Create a free PostgreSQL database on [Neon](https://neon.tech/) or [Supabase](https://supabase.com/) and copy the `DATABASE_URL`.
-2. **Backend (Render):** Create a **Web Service** (Root Directory: `backend`, Build: `npm run render-build`, Start: `npm start`) and set `DATABASE_URL`, `JWT_SECRET`, `NODE_ENV=production`, and `CLIENT_URL` (your Vercel URL).
-3. **Frontend (Vercel):** Import the repo (Root Directory: `frontend`, Framework: `Vite`) and set `VITE_API_URL=https://<your-render-url>/api`.
-
-### Manual SQL Setup (Optional)
-The backend automatically initializes tables and seeds demo accounts & 32 products on startup when `DATABASE_URL` is configured. For manual setup:
-
-```bash
-# PostgreSQL Manual Setup
-psql "$DATABASE_URL" -f database/schema.sql
-psql "$DATABASE_URL" -f database/seeds/seed.sql
-```
-
-See [database/README.md](database/README.md) for full ER diagrams, indexes, and connection pooling instructions.
+> 💡 *You can also register a brand-new customer account from the **Create Account** tab on `/auth`.*
 
 ---
 
 <div align="center">
 
 Crafted with 💖 for Lovers everywhere.  
-*© 2026 Romeo & Juliet Luxury Atelier. All rights reserved.*
+*© 2026 Romeo &amp; Juliet Luxury Atelier. All rights reserved.*
 
 </div>

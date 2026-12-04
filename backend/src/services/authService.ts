@@ -32,7 +32,7 @@ const signToken = (user: { id: string; email: string; role: UserRole }): string 
   return jwt.sign(
     { id: user.id, email: user.email, role: user.role },
     config.jwtSecret,
-    { expiresIn: config.jwtExpiresIn as jwt.SignOptions['expiresIn'] }
+    { algorithm: 'HS256', expiresIn: config.jwtExpiresIn as jwt.SignOptions['expiresIn'] }
   );
 };
 

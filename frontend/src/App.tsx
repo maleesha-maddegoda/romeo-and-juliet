@@ -28,6 +28,7 @@ import { ContactPage } from './pages/ContactPage';
 import { PrivacyPolicyPage, TermsPage } from './pages/LegalPages';
 import { AuthPage } from './pages/AuthPage';
 import { AdminPage } from './pages/AdminPage';
+import { sanitizeRedirectPath } from './utils/format';
 import { Product } from './types';
 
 const ScrollToTop: React.FC = () => {
@@ -56,11 +57,8 @@ const MainLayout: React.FC = () => {
   const location = useLocation();
   const { isAuthenticated, isAdmin } = useAuth();
   const authRedirectParam = new URLSearchParams(location.search).get('redirect');
-  const authenticatedHome = isAdmin
-    ? '/admin'
-    : authRedirectParam && authRedirectParam !== '/auth' && authRedirectParam !== '/login'
-      ? authRedirectParam
-      : '/';
+  const safeRedirect = sanitizeRedirectPath(authRedirectParam, '/');
+  const authenticatedHome = isAdmin ? '/admin' : safeRedirect;
   const isAdminRoute = location.pathname.startsWith('/admin');
   const isAuthRoute = location.pathname === '/auth' || location.pathname === '/login';
   const showChrome = !isAdminRoute && !isAuthRoute && isAuthenticated;

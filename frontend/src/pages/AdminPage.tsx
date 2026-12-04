@@ -178,12 +178,14 @@ export const AdminPage: React.FC = () => {
             The Romeo & Juliet Management Atelier is reserved for store administrators.
           </p>
           <div className="space-y-3">
-            <button
-              onClick={() => loginAsDemo('admin')}
-              className="w-full py-3 px-4 rounded-xl font-semibold text-xs uppercase tracking-wider bg-gradient-to-r from-[#FF2E93] to-[#FF4FA3] text-white shadow-neon-pink-sm hover:brightness-110 cursor-pointer"
-            >
-              Sign In as Demo Admin
-            </button>
+            {import.meta.env.DEV && (
+              <button
+                onClick={() => loginAsDemo('admin')}
+                className="w-full py-3 px-4 rounded-xl font-semibold text-xs uppercase tracking-wider bg-gradient-to-r from-[#FF2E93] to-[#FF4FA3] text-white shadow-neon-pink-sm hover:brightness-110 cursor-pointer"
+              >
+                Sign In as Demo Admin
+              </button>
+            )}
             <Link
               to="/auth?redirect=/admin"
               className="block w-full py-3 px-4 rounded-xl font-semibold text-xs uppercase tracking-wider bg-black/[0.04] dark:bg-white/[0.06] text-[#222222] dark:text-white hover:text-[#FF2E93]"
@@ -210,14 +212,25 @@ export const AdminPage: React.FC = () => {
             You are currently signed in as a customer (<strong>{user?.name}</strong>). To manage inventory and orders, please switch to the Admin profile.
           </p>
           <div className="space-y-3">
+            {import.meta.env.DEV && (
+              <button
+                onClick={() => {
+                  loginAsDemo('admin');
+                  showToast('Switched to Demo Admin account.', 'success');
+                }}
+                className="w-full py-3 px-4 rounded-xl font-semibold text-xs uppercase tracking-wider bg-gradient-to-r from-[#FF2E93] to-[#FF4FA3] text-white shadow-neon-pink-sm cursor-pointer"
+              >
+                Switch to Demo Admin
+              </button>
+            )}
             <button
               onClick={() => {
-                loginAsDemo('admin');
-                showToast('Switched to Demo Admin account.', 'success');
+                logout();
+                navigate('/auth?redirect=/admin');
               }}
-              className="w-full py-3 px-4 rounded-xl font-semibold text-xs uppercase tracking-wider bg-gradient-to-r from-[#FF2E93] to-[#FF4FA3] text-white shadow-neon-pink-sm cursor-pointer"
+              className="block w-full py-3 px-4 rounded-xl font-semibold text-xs uppercase tracking-wider bg-gradient-to-r from-[#FF2E93] to-[#FF4FA3] text-white shadow-neon-pink-sm cursor-pointer"
             >
-              Switch to Demo Admin
+              Sign Out &amp; Log In as Admin
             </button>
             <Link
               to="/"

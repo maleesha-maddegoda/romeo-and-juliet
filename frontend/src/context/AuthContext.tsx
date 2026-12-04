@@ -5,13 +5,13 @@ import { apiRequest, ApiError, getStoredToken, setStoredToken } from '../service
 export const DEMO_ACCOUNTS = {
   customer: {
     email: 'customer@romeoandjuliet.lk',
-    password: 'customer123',
+    password: import.meta.env.DEV ? 'customer123' : '',
     name: 'Kasun Perera',
     role: 'customer' as UserRole,
   },
   admin: {
     email: 'admin@romeoandjuliet.lk',
-    password: 'admin123',
+    password: import.meta.env.DEV ? 'admin123' : '',
     name: 'Avanthi De Silva',
     role: 'admin' as UserRole,
   },
@@ -74,8 +74,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       });
   }, []);
 
-  // Keep a local fallback user store for offline preview mode
+  // Keep a local fallback user store ONLY in local development mode
   useEffect(() => {
+    if (!import.meta.env.DEV) return;
     try {
       const existing = localStorage.getItem(USERS_STORAGE_KEY);
       if (!existing) {
@@ -166,6 +167,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       if (err instanceof ApiError && !err.isNetworkError) {
         return { success: false, error: err.message };
       }
+      if (!import.meta.env.DEV) {
+        return { success: false, error: 'Unable to connect to authentication server. Please try again shortly.' };
+      }
       return offlineLogin(cleanEmail, cleanPass);
     }
   };
@@ -189,6 +193,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     } catch (err) {
       if (err instanceof ApiError && !err.isNetworkError) {
         return { success: false, error: err.message };
+      }
+      if (!import.meta.env.DEV) {
+        return { success: false, error: 'Unable to connect to registration server. Please try again shortly.' };
       }
 
       try {
@@ -232,6 +239,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   const loginAsDemo = async (role: 'customer' | 'admin'): Promise<User> => {
+    if (!import.meta.env.DEV) {
+      throw new Error('Demo quick-login is disabled in production builds.');
+    }
     const account = DEMO_ACCOUNTS[role];
     try {
       const data = await apiRequest<{ user: User; token: string }>('/auth/login', {

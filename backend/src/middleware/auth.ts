@@ -24,7 +24,19 @@ export const requireAuth = (req: AuthenticatedRequest, res: Response, next: Next
   }
 
   try {
-    const decoded = jwt.verify(token, config.jwtSecret) as JwtUserPayload;
+    const decoded = jwt.verify(token, config.jwtSecret, {
+      algorithms: ['HS256'],
+    }) as JwtUserPayload;
+
+    if (
+      !decoded ||
+      typeof decoded.id !== 'string' ||
+      typeof decoded.email !== 'string' ||
+      (decoded.role !== 'customer' && decoded.role !== 'admin')
+    ) {
+      return res.status(401).json({ success: false, message: 'Malformed authentication token' });
+    }
+
     req.user = {
       id: decoded.id,
       email: decoded.email,

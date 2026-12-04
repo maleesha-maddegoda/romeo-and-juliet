@@ -2,10 +2,10 @@
 -- Romeo & Juliet Database Seeds
 -- =============================================================================
 
--- Seed Demo Users (Passwords matching frontend demo accounts: customer123 & admin123)
+-- Seed Demo Users (bcrypt hashes for admin123 & customer123)
 INSERT INTO users (id, name, email, password_hash, role) VALUES
-('usr_demo_admin', 'Avanthi De Silva', 'admin@romeoandjuliet.lk', 'admin123', 'admin'),
-('usr_demo_customer', 'Kasun Perera', 'customer@romeoandjuliet.lk', 'customer123', 'customer')
+('usr_demo_admin', 'Avanthi De Silva', 'admin@romeoandjuliet.lk', '$2b$10$pcY9mUv69eRt42q2qlSQ3OChPgd/b.b.svduvmAESgAlLzRGejx/m', 'admin'),
+('usr_demo_customer', 'Kasun Perera', 'customer@romeoandjuliet.lk', '$2b$10$Wk1p.SqmV6KcMAGvH0wdXeQHhrh83VugPQWrc1XpfiGjSEfY2/WHy', 'customer')
 ON CONFLICT (id) DO NOTHING;
 
 -- Seed Romeo Categories

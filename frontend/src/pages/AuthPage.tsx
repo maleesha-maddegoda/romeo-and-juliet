@@ -16,12 +16,13 @@ import {
 import { BrandLogo } from '../components/BrandLogo';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../components/Toast';
+import { sanitizeRedirectPath } from '../utils/format';
 
 export const AuthPage: React.FC = () => {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const rawRedirect = searchParams.get('redirect');
-  const redirectPath = rawRedirect && rawRedirect !== '/auth' && rawRedirect !== '/login' ? rawRedirect : '/';
+  const redirectPath = sanitizeRedirectPath(rawRedirect, '/');
   const { login, signup } = useAuth();
   const { showToast } = useToast();
 
@@ -166,289 +167,287 @@ export const AuthPage: React.FC = () => {
         {/* ================================================================= */}
         <div className="w-full flex items-center justify-center px-4 sm:px-8 lg:px-12 pt-8 lg:pt-24 pb-12">
           <div className="w-full max-w-md relative rounded-[32px] backdrop-blur-2xl bg-white/85 dark:bg-[#0d0d14]/70 border border-[#D9D9D9] dark:border-white/15 shadow-[0_20px_50px_rgba(0,0,0,0.25)] dark:shadow-[0_25px_60px_rgba(0,0,0,0.75)] p-6 sm:p-10 flex flex-col justify-center overflow-hidden">
-          {/* Subtle top pink glowing accent line */}
-          <div className="absolute top-0 inset-x-12 h-[2px] bg-gradient-to-r from-transparent via-[#FF2E93] to-transparent shadow-[0_0_16px_#FF2E93]" />
+            {/* Subtle top pink glowing accent line */}
+            <div className="absolute top-0 inset-x-12 h-[2px] bg-gradient-to-r from-transparent via-[#FF2E93] to-transparent shadow-[0_0_16px_#FF2E93]" />
 
-          {/* Brand Logo Header */}
-          <div className="flex flex-col items-center text-center mb-6">
-            <BrandLogo />
-            <p className="text-xs text-[#666666] dark:text-zinc-400 mt-2 font-light">
-              Luxury Gifting Atelier for Lovers
-            </p>
-          </div>
+            {/* Brand Logo Header */}
+            <div className="flex flex-col items-center text-center mb-6">
+              <BrandLogo />
+              <p className="text-xs text-[#666666] dark:text-zinc-400 mt-2 font-light">
+                Luxury Gifting Atelier for Lovers
+              </p>
+            </div>
 
-          {/* Segmented Pill Tab Switcher */}
-          <div className="grid grid-cols-2 p-1 rounded-2xl bg-black/[0.04] dark:bg-white/[0.06] mb-6 border border-[#D9D9D9]/60 dark:border-white/10 relative">
-            <button
-              type="button"
-              onClick={() => {
-                setMode('signin');
-                setErrorMessage('');
-              }}
-              className={`relative py-2.5 text-xs sm:text-sm font-semibold rounded-xl transition-colors duration-200 cursor-pointer z-10 flex items-center justify-center ${
-                mode === 'signin'
+            {/* Segmented Pill Tab Switcher */}
+            <div className="grid grid-cols-2 p-1 rounded-2xl bg-black/[0.04] dark:bg-white/[0.06] mb-6 border border-[#D9D9D9]/60 dark:border-white/10 relative">
+              <button
+                type="button"
+                onClick={() => {
+                  setMode('signin');
+                  setErrorMessage('');
+                }}
+                className={`relative py-2.5 text-xs sm:text-sm font-semibold rounded-xl transition-colors duration-200 cursor-pointer z-10 flex items-center justify-center ${mode === 'signin'
                   ? 'text-white'
                   : 'text-[#666666] dark:text-zinc-400 hover:text-[#222222] dark:hover:text-white'
-              }`}
-            >
-              {mode === 'signin' && (
-                <motion.div
-                  layoutId="activeAuthTab"
-                  className="absolute inset-0 rounded-xl bg-gradient-to-r from-[#FF2E93] to-[#FF4FA3] shadow-[0_0_15px_rgba(255,46,147,0.4)]"
-                  transition={{ type: 'spring', bounce: 0.18, duration: 0.5 }}
-                />
-              )}
-              <span className="relative z-10">Sign In</span>
-            </button>
+                  }`}
+              >
+                {mode === 'signin' && (
+                  <motion.div
+                    layoutId="activeAuthTab"
+                    className="absolute inset-0 rounded-xl bg-gradient-to-r from-[#FF2E93] to-[#FF4FA3] shadow-[0_0_15px_rgba(255,46,147,0.4)]"
+                    transition={{ type: 'spring', bounce: 0.18, duration: 0.5 }}
+                  />
+                )}
+                <span className="relative z-10">Sign In</span>
+              </button>
 
-            <button
-              type="button"
-              onClick={() => {
-                setMode('signup');
-                setErrorMessage('');
-              }}
-              className={`relative py-2.5 text-xs sm:text-sm font-semibold rounded-xl transition-colors duration-200 cursor-pointer z-10 flex items-center justify-center ${
-                mode === 'signup'
+              <button
+                type="button"
+                onClick={() => {
+                  setMode('signup');
+                  setErrorMessage('');
+                }}
+                className={`relative py-2.5 text-xs sm:text-sm font-semibold rounded-xl transition-colors duration-200 cursor-pointer z-10 flex items-center justify-center ${mode === 'signup'
                   ? 'text-white'
                   : 'text-[#666666] dark:text-zinc-400 hover:text-[#222222] dark:hover:text-white'
-              }`}
-            >
-              {mode === 'signup' && (
-                <motion.div
-                  layoutId="activeAuthTab"
-                  className="absolute inset-0 rounded-xl bg-gradient-to-r from-[#FF2E93] to-[#FF4FA3] shadow-[0_0_15px_rgba(255,46,147,0.4)]"
-                  transition={{ type: 'spring', bounce: 0.18, duration: 0.5 }}
-                />
-              )}
-              <span className="relative z-10">Create Account</span>
-            </button>
-          </div>
-
-          {/* Error Message Alert */}
-          {errorMessage && (
-            <motion.div
-              initial={{ opacity: 0, y: -6 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="p-3 mb-5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-500 text-xs font-medium text-center"
-            >
-              {errorMessage}
-            </motion.div>
-          )}
-
-          {/* ==================== SIGN IN FORM ==================== */}
-          {mode === 'signin' && (
-            <form onSubmit={handleSignIn} className="space-y-4">
-              <div>
-                <label className="block text-xs font-medium uppercase tracking-wider text-[#666666] dark:text-zinc-400 mb-1.5">
-                  Email Address
-                </label>
-                <div className="relative">
-                  <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#888888] dark:text-zinc-400 pointer-events-none" />
-                  <input
-                    type="email"
-                    value={signInEmail}
-                    onChange={(e) => setSignInEmail(e.target.value)}
-                    placeholder="name@example.com"
-                    className="w-full pl-10 pr-4 py-3 rounded-xl bg-black/[0.02] dark:bg-black/30 border border-[#D9D9D9] dark:border-white/10 text-sm text-[#222222] dark:text-white placeholder-[#888888] dark:placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-[#FF2E93]/40 focus:border-[#FF2E93] shadow-sm transition-all"
-                    required
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label className="block text-xs font-medium uppercase tracking-wider text-[#666666] dark:text-zinc-400 mb-1.5">
-                  Password
-                </label>
-                <div className="relative">
-                  <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#888888] dark:text-zinc-400 pointer-events-none" />
-                  <input
-                    type={showPassword ? 'text' : 'password'}
-                    value={signInPassword}
-                    onChange={(e) => setSignInPassword(e.target.value)}
-                    placeholder="••••••••••••"
-                    className="w-full pl-10 pr-10 py-3 rounded-xl bg-black/[0.02] dark:bg-black/30 border border-[#D9D9D9] dark:border-white/10 text-sm text-[#222222] dark:text-white placeholder-[#888888] dark:placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-[#FF2E93]/40 focus:border-[#FF2E93] shadow-sm transition-all"
-                    required
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-[#888888] dark:text-zinc-400 hover:text-[#FF2E93] transition-colors p-1"
-                  >
-                    {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-                  </button>
-                </div>
-              </div>
-
-              {/* Remember me & Forgot password */}
-              <div className="flex items-center justify-between text-xs pt-1">
-                <label className="flex items-center gap-2 cursor-pointer select-none text-[#666666] dark:text-zinc-400">
-                  <input
-                    type="checkbox"
-                    checked={rememberMe}
-                    onChange={(e) => setRememberMe(e.target.checked)}
-                    className="w-4 h-4 rounded border-[#D9D9D9] dark:border-zinc-700 text-[#FF2E93] focus:ring-[#FF2E93]/30 accent-[#FF2E93]"
-                  />
-                  <span>Remember me</span>
-                </label>
-                <button
-                  type="button"
-                  onClick={() => showToast('Password reset instructions sent to your email.', 'info')}
-                  className="text-xs text-[#666666] dark:text-zinc-400 hover:text-[#FF2E93] transition-colors"
-                >
-                  Forgot password?
-                </button>
-              </div>
-
-              {/* Glowing CTA Button */}
-              <button
-                type="submit"
-                disabled={isLoading}
-                className="w-full mt-4 py-3.5 px-6 rounded-2xl font-bold text-xs uppercase tracking-widest bg-gradient-to-r from-[#FF2E93] via-[#FF4FA3] to-[#FF85C0] hover:from-[#FF4FA3] hover:to-[#FF69B4] text-white shadow-[0_0_24px_rgba(255,46,147,0.5)] hover:shadow-[0_0_35px_rgba(255,46,147,0.75)] transition-all active:scale-[0.99] flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                  }`}
               >
-                {isLoading ? (
-                  <>
-                    <Loader2 className="w-4 h-4 animate-spin text-white" />
-                    <span>Signing in...</span>
-                  </>
-                ) : (
-                  <>
-                    <span>Sign In</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </>
+                {mode === 'signup' && (
+                  <motion.div
+                    layoutId="activeAuthTab"
+                    className="absolute inset-0 rounded-xl bg-gradient-to-r from-[#FF2E93] to-[#FF4FA3] shadow-[0_0_15px_rgba(255,46,147,0.4)]"
+                    transition={{ type: 'spring', bounce: 0.18, duration: 0.5 }}
+                  />
                 )}
+                <span className="relative z-10">Create Account</span>
               </button>
-            </form>
-          )}
+            </div>
 
-          {/* ==================== SIGN UP FORM ==================== */}
-          {mode === 'signup' && (
-            <form onSubmit={handleSignUp} className="space-y-3.5">
-              <div>
-                <label className="block text-xs font-medium uppercase tracking-wider text-[#666666] dark:text-zinc-400 mb-1">
-                  Full Name
-                </label>
-                <div className="relative">
-                  <UserIcon className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#888888] dark:text-zinc-400 pointer-events-none" />
-                  <input
-                    type="text"
-                    value={signUpName}
-                    onChange={(e) => setSignUpName(e.target.value)}
-                    placeholder="Your Full Name"
-                    className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-black/[0.02] dark:bg-black/30 border border-[#D9D9D9] dark:border-white/10 text-sm text-[#222222] dark:text-white placeholder-[#888888] dark:placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-[#FF2E93]/40 focus:border-[#FF2E93] shadow-sm transition-all"
-                    required
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label className="block text-xs font-medium uppercase tracking-wider text-[#666666] dark:text-zinc-400 mb-1">
-                  Email Address
-                </label>
-                <div className="relative">
-                  <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#888888] dark:text-zinc-400 pointer-events-none" />
-                  <input
-                    type="email"
-                    value={signUpEmail}
-                    onChange={(e) => setSignUpEmail(e.target.value)}
-                    placeholder="name@example.com"
-                    className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-black/[0.02] dark:bg-black/30 border border-[#D9D9D9] dark:border-white/10 text-sm text-[#222222] dark:text-white placeholder-[#888888] dark:placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-[#FF2E93]/40 focus:border-[#FF2E93] shadow-sm transition-all"
-                    required
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label className="block text-xs font-medium uppercase tracking-wider text-[#666666] dark:text-zinc-400 mb-1">
-                  Password
-                </label>
-                <div className="relative">
-                  <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#888888] dark:text-zinc-400 pointer-events-none" />
-                  <input
-                    type={showPassword ? 'text' : 'password'}
-                    value={signUpPassword}
-                    onChange={(e) => setSignUpPassword(e.target.value)}
-                    placeholder="At least 6 characters"
-                    className="w-full pl-10 pr-10 py-2.5 rounded-xl bg-black/[0.02] dark:bg-black/30 border border-[#D9D9D9] dark:border-white/10 text-sm text-[#222222] dark:text-white placeholder-[#888888] dark:placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-[#FF2E93]/40 focus:border-[#FF2E93] shadow-sm transition-all"
-                    required
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-[#888888] dark:text-zinc-400 hover:text-[#FF2E93] transition-colors p-1"
-                  >
-                    {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-                  </button>
-                </div>
-              </div>
-
-              <div>
-                <label className="block text-xs font-medium uppercase tracking-wider text-[#666666] dark:text-zinc-400 mb-1">
-                  Confirm Password
-                </label>
-                <div className="relative">
-                  <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#888888] dark:text-zinc-400 pointer-events-none" />
-                  <input
-                    type={showPassword ? 'text' : 'password'}
-                    value={signUpConfirmPassword}
-                    onChange={(e) => setSignUpConfirmPassword(e.target.value)}
-                    placeholder="Re-enter password"
-                    className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-black/[0.02] dark:bg-black/30 border border-[#D9D9D9] dark:border-white/10 text-sm text-[#222222] dark:text-white placeholder-[#888888] dark:placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-[#FF2E93]/40 focus:border-[#FF2E93] shadow-sm transition-all"
-                    required
-                  />
-                </div>
-              </div>
-
-              <button
-                type="submit"
-                disabled={isLoading}
-                className="w-full mt-3 py-3.5 px-6 rounded-2xl font-bold text-xs uppercase tracking-widest bg-gradient-to-r from-[#FF2E93] via-[#FF4FA3] to-[#FF85C0] hover:from-[#FF4FA3] hover:to-[#FF69B4] text-white shadow-[0_0_24px_rgba(255,46,147,0.5)] hover:shadow-[0_0_35px_rgba(255,46,147,0.75)] transition-all active:scale-[0.99] flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+            {/* Error Message Alert */}
+            {errorMessage && (
+              <motion.div
+                initial={{ opacity: 0, y: -6 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="p-3 mb-5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-500 text-xs font-medium text-center"
               >
-                {isLoading ? (
-                  <>
-                    <Loader2 className="w-4 h-4 animate-spin text-white" />
-                    <span>Creating Account...</span>
-                  </>
-                ) : (
-                  <>
-                    <span>Create Account</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </>
-                )}
-              </button>
-            </form>
-          )}
-
-          {/* Bottom Switch Note */}
-          <div className="mt-6 pt-5 border-t border-[#D9D9D9] dark:border-white/10 text-center">
-            {mode === 'signin' ? (
-              <p className="text-xs text-[#666666] dark:text-zinc-400">
-                New to Romeo &amp; Juliet?{' '}
-                <button
-                  type="button"
-                  onClick={() => setMode('signup')}
-                  className="text-[#FF2E93] font-semibold hover:underline cursor-pointer"
-                >
-                  Create an Account
-                </button>
-              </p>
-            ) : (
-              <p className="text-xs text-[#666666] dark:text-zinc-400">
-                Already have an account?{' '}
-                <button
-                  type="button"
-                  onClick={() => setMode('signin')}
-                  className="text-[#FF2E93] font-semibold hover:underline cursor-pointer"
-                >
-                  Sign In
-                </button>
-              </p>
+                {errorMessage}
+              </motion.div>
             )}
 
-            <div className="flex items-center justify-center gap-1.5 mt-3 text-[10px] text-[#888888] dark:text-zinc-500">
-              <Shield className="w-3 h-3 text-[#FF2E93]" />
-              <span>256-Bit SSL Encrypted &amp; Private Luxury Checkout</span>
+            {/* ==================== SIGN IN FORM ==================== */}
+            {mode === 'signin' && (
+              <form onSubmit={handleSignIn} className="space-y-4">
+                <div>
+                  <label className="block text-xs font-medium uppercase tracking-wider text-[#666666] dark:text-zinc-400 mb-1.5">
+                    Email Address
+                  </label>
+                  <div className="relative">
+                    <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#888888] dark:text-zinc-400 pointer-events-none" />
+                    <input
+                      type="email"
+                      value={signInEmail}
+                      onChange={(e) => setSignInEmail(e.target.value)}
+                      placeholder="name@example.com"
+                      className="w-full pl-10 pr-4 py-3 rounded-xl bg-black/[0.02] dark:bg-black/30 border border-[#D9D9D9] dark:border-white/10 text-sm text-[#222222] dark:text-white placeholder-[#888888] dark:placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-[#FF2E93]/40 focus:border-[#FF2E93] shadow-sm transition-all"
+                      required
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-medium uppercase tracking-wider text-[#666666] dark:text-zinc-400 mb-1.5">
+                    Password
+                  </label>
+                  <div className="relative">
+                    <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#888888] dark:text-zinc-400 pointer-events-none" />
+                    <input
+                      type={showPassword ? 'text' : 'password'}
+                      value={signInPassword}
+                      onChange={(e) => setSignInPassword(e.target.value)}
+                      placeholder="••••••••••••"
+                      className="w-full pl-10 pr-10 py-3 rounded-xl bg-black/[0.02] dark:bg-black/30 border border-[#D9D9D9] dark:border-white/10 text-sm text-[#222222] dark:text-white placeholder-[#888888] dark:placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-[#FF2E93]/40 focus:border-[#FF2E93] shadow-sm transition-all"
+                      required
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowPassword(!showPassword)}
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-[#888888] dark:text-zinc-400 hover:text-[#FF2E93] transition-colors p-1"
+                    >
+                      {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                    </button>
+                  </div>
+                </div>
+
+                {/* Remember me & Forgot password */}
+                <div className="flex items-center justify-between text-xs pt-1">
+                  <label className="flex items-center gap-2 cursor-pointer select-none text-[#666666] dark:text-zinc-400">
+                    <input
+                      type="checkbox"
+                      checked={rememberMe}
+                      onChange={(e) => setRememberMe(e.target.checked)}
+                      className="w-4 h-4 rounded border-[#D9D9D9] dark:border-zinc-700 text-[#FF2E93] focus:ring-[#FF2E93]/30 accent-[#FF2E93]"
+                    />
+                    <span>Remember me</span>
+                  </label>
+                  <button
+                    type="button"
+                    onClick={() => showToast('Password reset instructions sent to your email.', 'info')}
+                    className="text-xs text-[#666666] dark:text-zinc-400 hover:text-[#FF2E93] transition-colors"
+                  >
+                    Forgot password?
+                  </button>
+                </div>
+
+                {/* Glowing CTA Button */}
+                <button
+                  type="submit"
+                  disabled={isLoading}
+                  className="w-full mt-4 py-3.5 px-6 rounded-2xl font-bold text-xs uppercase tracking-widest bg-gradient-to-r from-[#FF2E93] via-[#FF4FA3] to-[#FF85C0] hover:from-[#FF4FA3] hover:to-[#FF69B4] text-white shadow-[0_0_24px_rgba(255,46,147,0.5)] hover:shadow-[0_0_35px_rgba(255,46,147,0.75)] transition-all active:scale-[0.99] flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                >
+                  {isLoading ? (
+                    <>
+                      <Loader2 className="w-4 h-4 animate-spin text-white" />
+                      <span>Signing in...</span>
+                    </>
+                  ) : (
+                    <>
+                      <span>Sign In</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </>
+                  )}
+                </button>
+              </form>
+            )}
+
+            {/* ==================== SIGN UP FORM ==================== */}
+            {mode === 'signup' && (
+              <form onSubmit={handleSignUp} className="space-y-3.5">
+                <div>
+                  <label className="block text-xs font-medium uppercase tracking-wider text-[#666666] dark:text-zinc-400 mb-1">
+                    Full Name
+                  </label>
+                  <div className="relative">
+                    <UserIcon className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#888888] dark:text-zinc-400 pointer-events-none" />
+                    <input
+                      type="text"
+                      value={signUpName}
+                      onChange={(e) => setSignUpName(e.target.value)}
+                      placeholder="Your Full Name"
+                      className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-black/[0.02] dark:bg-black/30 border border-[#D9D9D9] dark:border-white/10 text-sm text-[#222222] dark:text-white placeholder-[#888888] dark:placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-[#FF2E93]/40 focus:border-[#FF2E93] shadow-sm transition-all"
+                      required
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-medium uppercase tracking-wider text-[#666666] dark:text-zinc-400 mb-1">
+                    Email Address
+                  </label>
+                  <div className="relative">
+                    <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#888888] dark:text-zinc-400 pointer-events-none" />
+                    <input
+                      type="email"
+                      value={signUpEmail}
+                      onChange={(e) => setSignUpEmail(e.target.value)}
+                      placeholder="name@example.com"
+                      className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-black/[0.02] dark:bg-black/30 border border-[#D9D9D9] dark:border-white/10 text-sm text-[#222222] dark:text-white placeholder-[#888888] dark:placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-[#FF2E93]/40 focus:border-[#FF2E93] shadow-sm transition-all"
+                      required
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-medium uppercase tracking-wider text-[#666666] dark:text-zinc-400 mb-1">
+                    Password
+                  </label>
+                  <div className="relative">
+                    <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#888888] dark:text-zinc-400 pointer-events-none" />
+                    <input
+                      type={showPassword ? 'text' : 'password'}
+                      value={signUpPassword}
+                      onChange={(e) => setSignUpPassword(e.target.value)}
+                      placeholder="At least 6 characters"
+                      className="w-full pl-10 pr-10 py-2.5 rounded-xl bg-black/[0.02] dark:bg-black/30 border border-[#D9D9D9] dark:border-white/10 text-sm text-[#222222] dark:text-white placeholder-[#888888] dark:placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-[#FF2E93]/40 focus:border-[#FF2E93] shadow-sm transition-all"
+                      required
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowPassword(!showPassword)}
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-[#888888] dark:text-zinc-400 hover:text-[#FF2E93] transition-colors p-1"
+                    >
+                      {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                    </button>
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-medium uppercase tracking-wider text-[#666666] dark:text-zinc-400 mb-1">
+                    Confirm Password
+                  </label>
+                  <div className="relative">
+                    <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#888888] dark:text-zinc-400 pointer-events-none" />
+                    <input
+                      type={showPassword ? 'text' : 'password'}
+                      value={signUpConfirmPassword}
+                      onChange={(e) => setSignUpConfirmPassword(e.target.value)}
+                      placeholder="Re-enter password"
+                      className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-black/[0.02] dark:bg-black/30 border border-[#D9D9D9] dark:border-white/10 text-sm text-[#222222] dark:text-white placeholder-[#888888] dark:placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-[#FF2E93]/40 focus:border-[#FF2E93] shadow-sm transition-all"
+                      required
+                    />
+                  </div>
+                </div>
+
+                <button
+                  type="submit"
+                  disabled={isLoading}
+                  className="w-full mt-3 py-3.5 px-6 rounded-2xl font-bold text-xs uppercase tracking-widest bg-gradient-to-r from-[#FF2E93] via-[#FF4FA3] to-[#FF85C0] hover:from-[#FF4FA3] hover:to-[#FF69B4] text-white shadow-[0_0_24px_rgba(255,46,147,0.5)] hover:shadow-[0_0_35px_rgba(255,46,147,0.75)] transition-all active:scale-[0.99] flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                >
+                  {isLoading ? (
+                    <>
+                      <Loader2 className="w-4 h-4 animate-spin text-white" />
+                      <span>Creating Account...</span>
+                    </>
+                  ) : (
+                    <>
+                      <span>Create Account</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </>
+                  )}
+                </button>
+              </form>
+            )}
+
+            {/* Bottom Switch Note */}
+            <div className="mt-6 pt-5 border-t border-[#D9D9D9] dark:border-white/10 text-center">
+              {mode === 'signin' ? (
+                <p className="text-xs text-[#666666] dark:text-zinc-400">
+                  New to Romeo &amp; Juliet?{' '}
+                  <button
+                    type="button"
+                    onClick={() => setMode('signup')}
+                    className="text-[#FF2E93] font-semibold hover:underline cursor-pointer"
+                  >
+                    Create an Account
+                  </button>
+                </p>
+              ) : (
+                <p className="text-xs text-[#666666] dark:text-zinc-400">
+                  Already have an account?{' '}
+                  <button
+                    type="button"
+                    onClick={() => setMode('signin')}
+                    className="text-[#FF2E93] font-semibold hover:underline cursor-pointer"
+                  >
+                    Sign In
+                  </button>
+                </p>
+              )}
+
+              <div className="flex items-center justify-center gap-1.5 mt-3 text-[10px] text-[#888888] dark:text-zinc-500">
+                <Shield className="w-3 h-3 text-[#FF2E93]" />
+                <span>256-Bit SSL Encrypted &amp; Private Luxury Checkout</span>
+              </div>
             </div>
-          </div>
           </div>
         </div>
       </motion.div>

@@ -31,7 +31,7 @@ export const authController = {
 
   getCurrentUser: async (req: AuthenticatedRequest, res: Response, next: NextFunction) => {
     try {
-      const userId = req.user?.id || (req.headers['x-user-id'] as string);
+      const userId = req.user?.id;
       if (!userId) {
         return res.status(401).json({ success: false, message: 'Authentication required' });
       }
