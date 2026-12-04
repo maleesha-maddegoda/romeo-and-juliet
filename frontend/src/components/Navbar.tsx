@@ -64,6 +64,9 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch }) => {
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
+  const isAuthDarkBackdrop = (location.pathname === '/auth' || location.pathname === '/login') && !isScrolled;
+  const useLightText = theme === 'dark' || isAuthDarkBackdrop;
+
   const navLinks = [
     { name: 'Home', path: '/' },
     { name: 'For Your Romeo', path: '/for-your-romeo' },
@@ -86,7 +89,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch }) => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
           {/* 1. Left Column: Brand Logo */}
           <div className="flex-1 flex justify-start items-center">
-            <BrandLogo />
+            <BrandLogo forceLightText={isAuthDarkBackdrop} />
           </div>
 
           {/* 2. Center Column: Dead-Center Clean Navigation Links */}
@@ -100,8 +103,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch }) => {
                   className={`relative px-3.5 py-2 text-[14px] lg:text-[15px] font-medium tracking-wide transition-colors duration-200 rounded-lg group ${
                     isActive
                       ? 'text-[#FF2E93] font-semibold'
-                      : theme === 'dark'
-                        ? 'text-zinc-300 hover:text-[#FF2E93]'
+                      : useLightText
+                        ? 'text-zinc-200 hover:text-[#FF2E93]'
                         : 'text-[#222222] hover:text-[#FF2E93]'
                   }`}
                 >
@@ -303,10 +306,10 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch }) => {
             {/* Harmonized Theme Toggle: Crisp White (Dark) / Charcoal (Light) shifting to Hot Pink on Hover */}
             <motion.button
               whileHover={{ y: -1 }}
-              whileTap={{ scale: 0.9, rotate: 180 }}
+              whileTap={{ scale: 0.92 }}
               onClick={toggleTheme}
-              className={`p-2 rounded-full transition-all duration-200 group flex items-center justify-center ${
-                theme === 'dark'
+              className={`p-2 rounded-full transition-colors duration-200 group flex items-center justify-center cursor-pointer ${
+                useLightText
                   ? 'text-white hover:text-[#FF2E93] hover:bg-[#FF2E93]/10'
                   : 'text-[#222222] hover:text-[#FF2E93] hover:bg-[#FF2E93]/10'
               }`}
@@ -316,22 +319,22 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch }) => {
                 {theme === 'dark' ? (
                   <motion.div
                     key="sun"
-                    initial={{ rotate: -90, opacity: 0 }}
-                    animate={{ rotate: 0, opacity: 1 }}
-                    exit={{ rotate: 90, opacity: 0 }}
-                    transition={{ duration: 0.2 }}
+                    initial={{ rotate: -45, scale: 0.85, opacity: 0 }}
+                    animate={{ rotate: 0, scale: 1, opacity: 1 }}
+                    exit={{ rotate: 45, scale: 0.85, opacity: 0 }}
+                    transition={{ duration: 0.14 }}
                   >
-                    <Sun className="w-5 h-5 stroke-[1.8] text-white group-hover:text-[#FF2E93] transition-colors" />
+                    <Sun className="w-5 h-5 stroke-[1.8] text-current group-hover:text-[#FF2E93] transition-colors" />
                   </motion.div>
                 ) : (
                   <motion.div
                     key="moon"
-                    initial={{ rotate: 90, opacity: 0 }}
-                    animate={{ rotate: 0, opacity: 1 }}
-                    exit={{ rotate: -90, opacity: 0 }}
-                    transition={{ duration: 0.2 }}
+                    initial={{ rotate: 45, scale: 0.85, opacity: 0 }}
+                    animate={{ rotate: 0, scale: 1, opacity: 1 }}
+                    exit={{ rotate: -45, scale: 0.85, opacity: 0 }}
+                    transition={{ duration: 0.14 }}
                   >
-                    <Moon className="w-5 h-5 stroke-[1.8] text-[#222222] group-hover:text-[#FF2E93] transition-colors" />
+                    <Moon className="w-5 h-5 stroke-[1.8] text-current group-hover:text-[#FF2E93] transition-colors" />
                   </motion.div>
                 )}
               </AnimatePresence>
@@ -341,7 +344,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch }) => {
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className={`p-2 rounded-lg md:hidden hover:text-[#FF2E93] relative w-9 h-9 flex items-center justify-center transition-colors ${
-                theme === 'dark' ? 'text-white' : 'text-[#222222]'
+                useLightText ? 'text-white' : 'text-[#222222]'
               }`}
               aria-label="Toggle Navigation Menu"
             >

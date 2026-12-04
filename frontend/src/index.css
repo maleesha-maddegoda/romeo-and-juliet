@@ -26,18 +26,31 @@
   body {
     background-color: var(--bg-primary);
     color: var(--text-primary);
-    transition: background-color 0.25s ease, color 0.25s ease;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
 
-  /* Light mode global palette enforcement */
-  .light {
+  /* Synchronized smooth cross-fade when switching between Light & Dark mode */
+  html.theme-transitioning,
+  html.theme-transitioning *,
+  html.theme-transitioning *::before,
+  html.theme-transitioning *::after {
+    transition-property: background-color, border-color, color, fill, stroke, box-shadow !important;
+    transition-duration: 320ms !important;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1) !important;
+    transition-delay: 0ms !important;
+  }
+
+  /* Global palette enforcement without overriding explicit utility classes like text-white */
+  html.light {
     color-scheme: light;
     background-color: #FFFFFF;
     color: #222222;
   }
-  .light h1, .light h2, .light h3, .light h4, .light h5, .light h6 {
-    color: #222222;
+
+  html.dark {
+    color-scheme: dark;
+    background-color: #050505;
+    color: #FFFFFF;
   }
 
   /* Custom scrollbar */

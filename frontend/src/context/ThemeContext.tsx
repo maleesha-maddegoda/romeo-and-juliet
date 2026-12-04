@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useEffect, useState } from 'react';
+import React, { createContext, useContext, useEffect, useRef, useState } from 'react';
 
 type Theme = 'dark' | 'light';
 
@@ -11,6 +11,8 @@ interface ThemeContextType {
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const transitionTimeoutRef = useRef<number | null>(null);
+
   const [theme, setThemeState] = useState<Theme>(() => {
     try {
       const saved = localStorage.getItem('rj_theme');
@@ -21,7 +23,7 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     } catch {
       // ignore
     }
-    return 'dark'; // Default to deep black luxury
+    return 'dark';
   });
 
   useEffect(() => {
@@ -33,15 +35,44 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       root.classList.remove('dark');
       root.classList.add('light');
     }
-    localStorage.setItem('rj_theme', theme);
+    root.style.colorScheme = theme;
+    try {
+      localStorage.setItem('rj_theme', theme);
+    } catch {
+      // ignore
+    }
   }, [theme]);
 
+  useEffect(() => {
+    return () => {
+      if (transitionTimeoutRef.current !== null) {
+        window.clearTimeout(transitionTimeoutRef.current);
+      }
+    };
+  }, []);
+
+  const triggerSmoothTransition = () => {
+    const root = document.documentElement;
+    root.classList.add('theme-transitioning');
+    if (transitionTimeoutRef.current !== null) {
+      window.clearTimeout(transitionTimeoutRef.current);
+    }
+    transitionTimeoutRef.current = window.setTimeout(() => {
+      root.classList.remove('theme-transitioning');
+      transitionTimeoutRef.current = null;
+    }, 360);
+  };
+
   const toggleTheme = () => {
+    triggerSmoothTransition();
     setThemeState((prev) => (prev === 'dark' ? 'light' : 'dark'));
   };
 
   const setTheme = (newTheme: Theme) => {
-    setThemeState(newTheme);
+    if (newTheme !== theme) {
+      triggerSmoothTransition();
+      setThemeState(newTheme);
+    }
   };
 
   return (

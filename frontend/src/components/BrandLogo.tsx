@@ -5,12 +5,14 @@ interface BrandLogoProps {
   className?: string;
   onClick?: () => void;
   iconOnly?: boolean;
+  forceLightText?: boolean;
 }
 
 export const BrandLogo: React.FC<BrandLogoProps> = ({
   className = '',
   onClick,
   iconOnly = false,
+  forceLightText = false,
 }) => {
   return (
     <Link
@@ -30,7 +32,11 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
 
       {/* 2. CRISP EDITORIAL SERIF TYPOGRAPHY LOCKUP */}
       {!iconOnly && (
-        <span className="font-serif text-[18px] sm:text-[20px] font-bold tracking-tight text-[#222222] dark:text-white whitespace-nowrap leading-none transition-colors duration-200 flex items-baseline">
+        <span
+          className={`font-serif text-[18px] sm:text-[20px] font-bold tracking-tight whitespace-nowrap leading-none transition-colors duration-200 flex items-baseline ${
+            forceLightText ? 'text-white' : 'text-[#222222] dark:text-white'
+          }`}
+        >
           <span>Romeo</span>
           <span className="mx-1 text-[#FF2E93] font-serif italic font-normal text-[20px] sm:text-[22px] drop-shadow-[0_0_8px_rgba(255,46,147,0.45)]">
             &amp;

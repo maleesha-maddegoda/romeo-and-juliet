@@ -23,7 +23,7 @@ export const AnimatedPage: React.FC<AnimatedPageProps> = ({ children, variant = 
         <div className="absolute top-0 inset-x-0 h-40 bg-gradient-to-b from-[#FF1493]/15 to-transparent pointer-events-none -z-10 blur-2xl" />
       )}
       {variant === 'romeo' && (
-        <div className="absolute top-0 inset-x-0 h-40 bg-gradient-to-b from-[#0e0e16]/80 to-transparent pointer-events-none -z-10 blur-xl" />
+        <div className="absolute top-0 inset-x-0 h-40 bg-gradient-to-b from-zinc-200/50 dark:from-[#0e0e16]/80 to-transparent pointer-events-none -z-10 blur-xl" />
       )}
       {children}
     </motion.div>

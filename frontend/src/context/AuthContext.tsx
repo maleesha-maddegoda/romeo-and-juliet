@@ -21,8 +21,8 @@ interface AuthContextType {
   user: User | null;
   isAuthenticated: boolean;
   isAdmin: boolean;
-  login: (email: string, password: string) => Promise<{ success: boolean; error?: string }>;
-  signup: (name: string, email: string, password: string) => Promise<{ success: boolean; error?: string }>;
+  login: (email: string, password: string) => Promise<{ success: boolean; user?: User; error?: string }>;
+  signup: (name: string, email: string, password: string) => Promise<{ success: boolean; user?: User; error?: string }>;
   logout: () => void;
   loginAsDemo: (role: 'customer' | 'admin') => Promise<User>;
 }
@@ -104,7 +104,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   }, []);
 
-  const offlineLogin = (cleanEmail: string, cleanPass: string): { success: boolean; error?: string } => {
+  const offlineLogin = (cleanEmail: string, cleanPass: string): { success: boolean; user?: User; error?: string } => {
     const usersStr = localStorage.getItem(USERS_STORAGE_KEY);
     const users = usersStr ? JSON.parse(usersStr) : [];
 
@@ -117,7 +117,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         createdAt: new Date().toISOString(),
       };
       saveUserSession(adminUser, null);
-      return { success: true };
+      return { success: true, user: adminUser };
     }
 
     if (cleanEmail === DEMO_ACCOUNTS.customer.email.toLowerCase() && cleanPass === DEMO_ACCOUNTS.customer.password) {
@@ -129,7 +129,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         createdAt: new Date().toISOString(),
       };
       saveUserSession(customerUser, null);
-      return { success: true };
+      return { success: true, user: customerUser };
     }
 
     const match = users.find((u: { email: string; password?: string }) => u.email.toLowerCase() === cleanEmail);
@@ -148,10 +148,10 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       createdAt: match.createdAt || new Date().toISOString(),
     };
     saveUserSession(loggedUser, null);
-    return { success: true };
+    return { success: true, user: loggedUser };
   };
 
-  const login = async (email: string, password: string): Promise<{ success: boolean; error?: string }> => {
+  const login = async (email: string, password: string): Promise<{ success: boolean; user?: User; error?: string }> => {
     const cleanEmail = email.trim().toLowerCase();
     const cleanPass = password.trim();
 
@@ -161,7 +161,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         body: JSON.stringify({ email: cleanEmail, password: cleanPass }),
       });
       saveUserSession(data.user, data.token);
-      return { success: true };
+      return { success: true, user: data.user };
     } catch (err) {
       if (err instanceof ApiError && !err.isNetworkError) {
         return { success: false, error: err.message };
@@ -170,7 +170,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   };
 
-  const signup = async (name: string, email: string, password: string): Promise<{ success: boolean; error?: string }> => {
+  const signup = async (name: string, email: string, password: string): Promise<{ success: boolean; user?: User; error?: string }> => {
     const cleanEmail = email.trim().toLowerCase();
     const cleanName = name.trim();
     const cleanPass = password.trim();
@@ -185,7 +185,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         body: JSON.stringify({ name: cleanName, email: cleanEmail, password: cleanPass }),
       });
       saveUserSession(data.user, data.token);
-      return { success: true };
+      return { success: true, user: data.user };
     } catch (err) {
       if (err instanceof ApiError && !err.isNetworkError) {
         return { success: false, error: err.message };
@@ -220,7 +220,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         };
 
         saveUserSession(loggedUser, null);
-        return { success: true };
+        return { success: true, user: loggedUser };
       } catch {
         return { success: false, error: 'Registration failed. Please try again.' };
       }

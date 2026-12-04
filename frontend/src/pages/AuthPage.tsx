@@ -54,8 +54,13 @@ export const AuthPage: React.FC = () => {
     setIsLoading(false);
 
     if (result.success) {
-      showToast('Welcome back to Romeo & Juliet!', 'success');
-      navigate(redirectPath);
+      if (result.user?.role === 'admin') {
+        showToast('Welcome back to the Admin Atelier!', 'success');
+        navigate(redirectPath.startsWith('/admin') ? redirectPath : '/admin');
+      } else {
+        showToast('Welcome back to Romeo & Juliet!', 'success');
+        navigate(redirectPath);
+      }
     } else {
       setErrorMessage(result.error || 'Invalid email or password.');
     }

@@ -54,7 +54,13 @@ const ProtectedRoute: React.FC<{ children: React.ReactNode }> = ({ children }) =
 
 const MainLayout: React.FC = () => {
   const location = useLocation();
-  const { isAuthenticated } = useAuth();
+  const { isAuthenticated, isAdmin } = useAuth();
+  const authRedirectParam = new URLSearchParams(location.search).get('redirect');
+  const authenticatedHome = isAdmin
+    ? '/admin'
+    : authRedirectParam && authRedirectParam !== '/auth' && authRedirectParam !== '/login'
+      ? authRedirectParam
+      : '/';
   const isAdminRoute = location.pathname.startsWith('/admin');
   const isAuthRoute = location.pathname === '/auth' || location.pathname === '/login';
   const showChrome = !isAdminRoute && !isAuthRoute && isAuthenticated;
@@ -215,7 +221,7 @@ const MainLayout: React.FC = () => {
             path="/auth"
             element={
               isAuthenticated ? (
-                <Navigate to="/" replace />
+                <Navigate to={authenticatedHome} replace />
               ) : (
                 <AnimatedPage variant="default">
                   <AuthPage />
@@ -234,7 +240,7 @@ const MainLayout: React.FC = () => {
           />
           <Route
             path="*"
-            element={<Navigate to={isAuthenticated ? '/' : '/auth'} replace />}
+            element={<Navigate to={isAuthenticated ? (isAdmin ? '/admin' : '/') : '/auth'} replace />}
           />
         </Routes>
       </main>
