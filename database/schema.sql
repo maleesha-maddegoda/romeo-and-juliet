@@ -39,6 +39,7 @@ CREATE TABLE IF NOT EXISTS products (
     image TEXT NOT NULL,
     model_image TEXT,
     gallery_images JSON,
+    variants JSON,
     stock_status VARCHAR(32) NOT NULL DEFAULT 'in_stock' CHECK (stock_status IN ('in_stock', 'low_stock', 'out_of_stock')),
     rating DECIMAL(3, 2) DEFAULT 5.0,
     review_count INT DEFAULT 0,
@@ -93,6 +94,7 @@ CREATE TABLE IF NOT EXISTS order_items (
     quantity INT NOT NULL DEFAULT 1,
     unit_price DECIMAL(12, 2) NOT NULL,
     selected_variants JSON,
+    product_snapshot JSON,
     created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
 );
 

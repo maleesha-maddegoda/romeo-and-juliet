@@ -1,46 +1,49 @@
-import { Request, Response } from 'express';
+import { Request, Response, NextFunction } from 'express';
 import { authService } from '../services/authService';
+import { AuthenticatedRequest } from '../middleware/auth';
 
 export const authController = {
-  login: (req: Request, res: Response) => {
-    const { email, password } = req.body;
-    if (!email || !password) {
-      return res.status(400).json({ success: false, message: 'Email and password are required' });
+  login: async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const { email, password } = req.body;
+      const result = await authService.login(email, password);
+      if (!result) {
+        return res.status(401).json({ success: false, message: 'Invalid email or password' });
+      }
+      return res.json({ success: true, data: result });
+    } catch (error) {
+      return next(error);
     }
-
-    const result = authService.login(email, password);
-    if (!result) {
-      return res.status(401).json({ success: false, message: 'Invalid email or password' });
-    }
-
-    res.json({ success: true, data: result });
   },
 
-  register: (req: Request, res: Response) => {
-    const { name, email, password } = req.body;
-    if (!name || !email || !password) {
-      return res.status(400).json({ success: false, message: 'Name, email and password are required' });
+  register: async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const { name, email, password } = req.body;
+      const result = await authService.register(name, email, password);
+      if (!result) {
+        return res.status(409).json({ success: false, message: 'An account with this email already exists.' });
+      }
+      return res.status(201).json({ success: true, data: result });
+    } catch (error) {
+      return next(error);
     }
-
-    const result = authService.register(name, email, password);
-    if (!result) {
-      return res.status(409).json({ success: false, message: 'Email already registered' });
-    }
-
-    res.status(201).json({ success: true, data: result });
   },
 
-  getCurrentUser: (req: Request, res: Response) => {
-    const userId = req.headers['x-user-id'] as string;
-    if (!userId) {
-      return res.status(400).json({ success: false, message: 'User ID missing' });
-    }
+  getCurrentUser: async (req: AuthenticatedRequest, res: Response, next: NextFunction) => {
+    try {
+      const userId = req.user?.id || (req.headers['x-user-id'] as string);
+      if (!userId) {
+        return res.status(401).json({ success: false, message: 'Authentication required' });
+      }
 
-    const user = authService.getById(userId);
-    if (!user) {
-      return res.status(404).json({ success: false, message: 'User not found' });
-    }
+      const user = await authService.getById(userId);
+      if (!user) {
+        return res.status(404).json({ success: false, message: 'User not found' });
+      }
 
-    res.json({ success: true, data: user });
+      return res.json({ success: true, data: user });
+    } catch (error) {
+      return next(error);
+    }
   },
 };

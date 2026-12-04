@@ -1,27 +1,47 @@
-import { Request, Response } from 'express';
+import { Request, Response, NextFunction } from 'express';
 import { inquiryService } from '../services/inquiryService';
 
 export const inquiryController = {
-  getInquiries: (req: Request, res: Response) => {
-    const inquiries = inquiryService.getAll();
-    res.json({ success: true, count: inquiries.length, data: inquiries });
+  getInquiries: async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const inquiries = await inquiryService.getAll();
+      return res.json({ success: true, count: inquiries.length, data: inquiries });
+    } catch (error) {
+      return next(error);
+    }
   },
 
-  createInquiry: (req: Request, res: Response) => {
-    const inquiry = inquiryService.create(req.body);
-    res.status(201).json({ success: true, data: inquiry });
+  createInquiry: async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const inquiry = await inquiryService.create(req.body);
+      return res.status(201).json({ success: true, data: inquiry });
+    } catch (error) {
+      return next(error);
+    }
   },
 
-  updateInquiryStatus: (req: Request, res: Response) => {
-    const { status } = req.body;
-    if (!status || !['Unread', 'Resolved'].includes(status)) {
-      return res.status(400).json({ success: false, message: 'Valid status required (Unread or Resolved)' });
+  updateInquiryStatus: async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const { status } = req.body;
+      const inquiry = await inquiryService.updateStatus(req.params.id, status);
+      if (!inquiry) {
+        return res.status(404).json({ success: false, message: 'Inquiry not found' });
+      }
+      return res.json({ success: true, data: inquiry });
+    } catch (error) {
+      return next(error);
     }
+  },
 
-    const inquiry = inquiryService.updateStatus(req.params.id, status);
-    if (!inquiry) {
-      return res.status(404).json({ success: false, message: 'Inquiry not found' });
+  deleteInquiry: async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const deleted = await inquiryService.delete(req.params.id);
+      if (!deleted) {
+        return res.status(404).json({ success: false, message: 'Inquiry not found' });
+      }
+      return res.json({ success: true, message: 'Inquiry deleted successfully' });
+    } catch (error) {
+      return next(error);
     }
-    res.json({ success: true, data: inquiry });
   },
 };

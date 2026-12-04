@@ -9,7 +9,6 @@ import {
   EyeOff,
   ArrowRight,
   Loader2,
-  Sparkles,
   Check,
   Shield,
   Heart,
@@ -94,42 +93,43 @@ export const AuthPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen pt-28 pb-16 flex items-center justify-center px-4 sm:px-6 lg:px-8 relative z-10 transition-colors">
-      {/* Ambient background glowing orbs */}
-      <div className="absolute top-1/4 left-1/4 -translate-x-1/2 -translate-y-1/2 w-[550px] h-[550px] bg-[#FF2E93]/15 rounded-full blur-[160px] pointer-events-none -z-10" />
-      <div className="absolute bottom-1/4 right-1/4 translate-x-1/3 translate-y-1/3 w-[600px] h-[600px] bg-[#FF4FA3]/10 rounded-full blur-[180px] pointer-events-none -z-10" />
+    <div className="min-h-screen w-full relative isolate z-10 transition-colors overflow-x-hidden bg-[#050505]">
+      {/* Unified Full-Screen Widescreen Couple & Atelier Background (Desktop) */}
+      <div
+        className="hidden lg:block fixed inset-0 bg-cover bg-center bg-no-repeat pointer-events-none z-0"
+        style={{
+          backgroundImage: `url('/images/auth-couple-wide.jpg')`,
+        }}
+      />
+      {/* Seamless full-screen dark moody vignette overlays (no center split) */}
+      <div className="hidden lg:block fixed inset-0 bg-gradient-to-t from-black/85 via-black/25 to-black/30 pointer-events-none z-[1]" />
+      <div className="hidden lg:block fixed inset-0 bg-gradient-to-r from-black/15 via-transparent to-black/45 pointer-events-none z-[1]" />
 
-      {/* Main Dual Card Container */}
+      {/* Ambient background glowing orbs */}
+      <div className="absolute top-1/4 left-1/4 -translate-x-1/2 -translate-y-1/2 w-[550px] h-[550px] bg-[#FF2E93]/15 rounded-full blur-[160px] pointer-events-none z-[2]" />
+      <div className="absolute bottom-1/4 right-1/4 translate-x-1/3 translate-y-1/3 w-[600px] h-[600px] bg-[#FF4FA3]/10 rounded-full blur-[180px] pointer-events-none z-[2]" />
+
+      {/* Full-Screen Container over Unified Background */}
       <motion.div
-        initial={{ opacity: 0, y: 24 }}
-        animate={{ opacity: 1, y: 0 }}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
         transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-        className="w-full max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch"
+        className="w-full min-h-screen grid grid-cols-1 lg:grid-cols-2 items-stretch relative z-10"
       >
         {/* ================================================================= */}
-        {/* LEFT PANEL: LUXURY EDITORIAL STORYTELLING CARD */}
+        {/* LEFT HALF: EDITORIAL STORYTELLING OVER COUPLE */}
         {/* ================================================================= */}
-        <div className="lg:col-span-6 relative rounded-[32px] overflow-hidden min-h-[460px] lg:min-h-[640px] flex flex-col justify-between p-8 sm:p-10 border border-white/10 dark:border-white/15 shadow-[0_20px_60px_rgba(0,0,0,0.6)] group">
-          {/* Background Image with Dark Romantic Vignette */}
+        <div className="relative w-full min-h-[460px] lg:min-h-screen overflow-hidden flex flex-col justify-end px-6 sm:px-10 lg:px-14 pt-28 pb-10 lg:pb-14">
+          {/* Mobile-only image fallback so couple stays centered on small screens */}
           <div
-            className="absolute inset-0 bg-cover bg-center bg-no-repeat transition-transform duration-700 ease-out group-hover:scale-105"
+            className="lg:hidden absolute inset-0 bg-cover bg-center bg-no-repeat"
             style={{
               backgroundImage: `url('/images/auth-couple.jpg')`,
             }}
           />
-          {/* Multi-layered dark moody gradient */}
-          <div className="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-black/35 pointer-events-none" />
-          <div className="absolute inset-0 bg-radial-gradient from-transparent via-black/40 to-black/80 pointer-events-none" />
+          <div className="lg:hidden absolute inset-0 bg-gradient-to-t from-[#050505] via-black/55 to-black/35 pointer-events-none" />
 
-          {/* Top Badge */}
-          <div className="relative z-10">
-            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/50 backdrop-blur-md border border-white/15 text-[10px] font-semibold tracking-widest uppercase text-white/90 shadow-sm">
-              <Sparkles className="w-3 h-3 text-[#FF2E93]" />
-              <span>The Romance Atelier</span>
-            </span>
-          </div>
-
-          {/* Center-to-Bottom Editorial Copy */}
+          {/* Bottom Editorial Copy */}
           <div className="relative z-10 mt-auto">
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold text-white tracking-tight leading-[1.12] mb-4 drop-shadow-md">
               Begin Your <br />
@@ -138,31 +138,29 @@ export const AuthPage: React.FC = () => {
               </span>
             </h1>
 
-            <p className="text-sm sm:text-base text-zinc-300 font-light leading-relaxed mb-6 max-w-md drop-shadow">
+            <p className="text-sm sm:text-base text-zinc-200 font-light leading-relaxed mb-6 max-w-md drop-shadow">
               Where unforgettable gifts find timeless expression. Discover artisanal treasures curated with passion for him & for her.
             </p>
 
             {/* Feature Pills */}
-            <div className="flex flex-wrap gap-2 pt-2 border-t border-white/10">
-              <span className="inline-flex items-center gap-1.5 text-xs text-white/80 font-medium bg-white/10 backdrop-blur-md px-3 py-1 rounded-full border border-white/10">
+            <div className="flex flex-wrap gap-2 pt-3 border-t border-white/10">
+              <span className="inline-flex items-center gap-1.5 text-xs text-white/85 font-medium bg-white/10 backdrop-blur-md px-3 py-1 rounded-full">
                 <Heart className="w-3 h-3 text-[#FF2E93] fill-[#FF2E93]" />
                 Velvet Box &amp; Wax Seal
               </span>
-              <span className="inline-flex items-center gap-1.5 text-xs text-white/80 font-medium bg-white/10 backdrop-blur-md px-3 py-1 rounded-full border border-white/10">
+              <span className="inline-flex items-center gap-1.5 text-xs text-white/85 font-medium bg-white/10 backdrop-blur-md px-3 py-1 rounded-full">
                 <Check className="w-3 h-3 text-emerald-400" />
                 Islandwide Express Delivery
               </span>
             </div>
           </div>
-
-          {/* Soft inner neon pink perimeter glow */}
-          <div className="absolute inset-0 rounded-[32px] border border-[#FF2E93]/20 pointer-events-none shadow-[inset_0_0_24px_rgba(255,46,147,0.12)]" />
         </div>
 
         {/* ================================================================= */}
-        {/* RIGHT PANEL: FROSTED GLASS AUTHENTICATION CARD */}
+        {/* RIGHT HALF: FROSTED GLASS AUTHENTICATION CARD OVER EXTENDED SCENE */}
         {/* ================================================================= */}
-        <div className="lg:col-span-6 relative rounded-[32px] backdrop-blur-3xl bg-white/80 dark:bg-[#101015]/80 border border-[#D9D9D9] dark:border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.15)] dark:shadow-[0_25px_60px_rgba(0,0,0,0.65)] p-6 sm:p-10 flex flex-col justify-center overflow-hidden">
+        <div className="w-full flex items-center justify-center px-4 sm:px-8 lg:px-12 pt-8 lg:pt-24 pb-12">
+          <div className="w-full max-w-md relative rounded-[32px] backdrop-blur-2xl bg-white/85 dark:bg-[#0d0d14]/70 border border-[#D9D9D9] dark:border-white/15 shadow-[0_20px_50px_rgba(0,0,0,0.25)] dark:shadow-[0_25px_60px_rgba(0,0,0,0.75)] p-6 sm:p-10 flex flex-col justify-center overflow-hidden">
           {/* Subtle top pink glowing accent line */}
           <div className="absolute top-0 inset-x-12 h-[2px] bg-gradient-to-r from-transparent via-[#FF2E93] to-transparent shadow-[0_0_16px_#FF2E93]" />
 
@@ -445,6 +443,7 @@ export const AuthPage: React.FC = () => {
               <Shield className="w-3 h-3 text-[#FF2E93]" />
               <span>256-Bit SSL Encrypted &amp; Private Luxury Checkout</span>
             </div>
+          </div>
           </div>
         </div>
       </motion.div>

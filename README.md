@@ -13,6 +13,7 @@
 [![Vite](https://img.shields.io/badge/Vite-5.4-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.4-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
 [![Express](https://img.shields.io/badge/Express-4.21-000000?style=for-the-badge&logo=express&logoColor=white)](https://expressjs.com/)
+[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Cloud_Ready-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)](https://www.postgresql.org/)
 [![License](https://img.shields.io/badge/License-ISC-FF2E93?style=for-the-badge)](LICENSE)
 
 [Explore Features](#-key-features) •
@@ -87,10 +88,11 @@ project/
 ├── ⚙️ backend/                   # Node.js + Express + TypeScript REST API
 │   ├── src/
 │   │   ├── config/            # Environment & app configurations
-│   │   ├── controllers/       # Handlers for Auth, Products, Orders, Inquiries
-│   │   ├── middleware/        # Authentication validation & centralized error handler
+│   │   ├── controllers/       # Async handlers for Auth, Products, Orders, Inquiries
+│   │   ├── db/                # PostgreSQL connection pool, auto-schema & seed loader
+│   │   ├── middleware/        # JWT authentication, Zod validation, Helmet & error handler
 │   │   ├── routes/            # REST endpoints (/api/products, /api/auth, etc.)
-│   │   ├── services/          # Data access layer & business logic
+│   │   ├── services/          # PostgreSQL + in-memory fallback service layer
 │   │   └── server.ts          # Express server entry point
 │   └── package.json           # Backend dependencies
 │
@@ -186,18 +188,28 @@ The backend provides a structured RESTful API under the `/api` prefix:
 
 ---
 
-## 🗄️ Database Setup
+## 🗄️ Database & Cloud Deployment (Vercel + Render + PostgreSQL)
 
-The database tier is designed in standard ANSI SQL, fully compatible with **PostgreSQL**, **SQLite**, and **MySQL**.
+The platform is engineered for zero-friction cloud hosting:
+
+| Layer | Recommended Platform | Tech Stack |
+| :--- | :--- | :--- |
+| **Frontend** | **Vercel** | React 18, TypeScript, Vite, Tailwind CSS (`frontend/`) |
+| **Backend** | **Render** | Node.js, Express, TypeScript, JWT, Bcrypt, Zod, Helmet (`backend/`) |
+| **Database** | **Neon / Supabase** | Managed PostgreSQL (`DATABASE_URL` auto-creates tables & seeds data on boot) |
+
+### Deploying to Render (Backend) & Vercel (Frontend)
+1. **PostgreSQL:** Create a free PostgreSQL database on [Neon](https://neon.tech/) or [Supabase](https://supabase.com/) and copy the `DATABASE_URL`.
+2. **Backend (Render):** Create a **Web Service** (Root Directory: `backend`, Build: `npm run render-build`, Start: `npm start`) and set `DATABASE_URL`, `JWT_SECRET`, `NODE_ENV=production`, and `CLIENT_URL` (your Vercel URL).
+3. **Frontend (Vercel):** Import the repo (Root Directory: `frontend`, Framework: `Vite`) and set `VITE_API_URL=https://<your-render-url>/api`.
+
+### Manual SQL Setup (Optional)
+The backend automatically initializes tables and seeds demo accounts & 32 products on startup when `DATABASE_URL` is configured. For manual setup:
 
 ```bash
-# SQLite Setup
-sqlite3 database/app.db < database/schema.sql
-sqlite3 database/app.db < database/seeds/seed.sql
-
-# PostgreSQL Setup
-psql -U postgres -d romeo_juliet_db -f database/schema.sql
-psql -U postgres -d romeo_juliet_db -f database/seeds/seed.sql
+# PostgreSQL Manual Setup
+psql "$DATABASE_URL" -f database/schema.sql
+psql "$DATABASE_URL" -f database/seeds/seed.sql
 ```
 
 See [database/README.md](database/README.md) for full ER diagrams, indexes, and connection pooling instructions.

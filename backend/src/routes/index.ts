@@ -3,6 +3,7 @@ import authRoutes from './authRoutes';
 import productRoutes from './productRoutes';
 import orderRoutes from './orderRoutes';
 import inquiryRoutes from './inquiryRoutes';
+import { isDatabaseEnabled } from '../db';
 
 const router = Router();
 
@@ -11,6 +12,7 @@ router.get('/health', (req, res) => {
     status: 'ok',
     timestamp: new Date().toISOString(),
     service: 'Romeo & Juliet API',
+    database: isDatabaseEnabled() ? 'postgresql' : 'in-memory',
   });
 });
 

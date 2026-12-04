@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { User, UserRole } from '../types';
+import { apiRequest, ApiError, getStoredToken, setStoredToken } from '../services/api';
 
 export const DEMO_ACCOUNTS = {
   customer: {
@@ -41,7 +42,39 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   });
 
-  // Keep a local user database in localStorage
+  const saveUserSession = (userData: User | null, token?: string | null) => {
+    setUser(userData);
+    try {
+      if (userData) {
+        localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(userData));
+      } else {
+        localStorage.removeItem(AUTH_STORAGE_KEY);
+      }
+    } catch {
+      // ignore
+    }
+    if (token !== undefined) {
+      setStoredToken(token);
+    }
+  };
+
+  // Validate existing JWT session against backend when online
+  useEffect(() => {
+    const token = getStoredToken();
+    if (!token) return;
+
+    apiRequest<User>('/auth/me')
+      .then((serverUser) => {
+        saveUserSession(serverUser);
+      })
+      .catch((err) => {
+        if (err instanceof ApiError && err.status === 401) {
+          saveUserSession(null, null);
+        }
+      });
+  }, []);
+
+  // Keep a local fallback user store for offline preview mode
   useEffect(() => {
     try {
       const existing = localStorage.getItem(USERS_STORAGE_KEY);
@@ -71,17 +104,51 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   }, []);
 
-  const saveUserSession = (userData: User | null) => {
-    setUser(userData);
-    try {
-      if (userData) {
-        localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(userData));
-      } else {
-        localStorage.removeItem(AUTH_STORAGE_KEY);
-      }
-    } catch {
-      // ignore
+  const offlineLogin = (cleanEmail: string, cleanPass: string): { success: boolean; error?: string } => {
+    const usersStr = localStorage.getItem(USERS_STORAGE_KEY);
+    const users = usersStr ? JSON.parse(usersStr) : [];
+
+    if (cleanEmail === DEMO_ACCOUNTS.admin.email.toLowerCase() && cleanPass === DEMO_ACCOUNTS.admin.password) {
+      const adminUser: User = {
+        id: 'usr_demo_admin',
+        name: DEMO_ACCOUNTS.admin.name,
+        email: DEMO_ACCOUNTS.admin.email,
+        role: 'admin',
+        createdAt: new Date().toISOString(),
+      };
+      saveUserSession(adminUser, null);
+      return { success: true };
     }
+
+    if (cleanEmail === DEMO_ACCOUNTS.customer.email.toLowerCase() && cleanPass === DEMO_ACCOUNTS.customer.password) {
+      const customerUser: User = {
+        id: 'usr_demo_customer',
+        name: DEMO_ACCOUNTS.customer.name,
+        email: DEMO_ACCOUNTS.customer.email,
+        role: 'customer',
+        createdAt: new Date().toISOString(),
+      };
+      saveUserSession(customerUser, null);
+      return { success: true };
+    }
+
+    const match = users.find((u: { email: string; password?: string }) => u.email.toLowerCase() === cleanEmail);
+    if (!match) {
+      return { success: false, error: 'No account found with this email address.' };
+    }
+    if (match.password !== cleanPass) {
+      return { success: false, error: 'Incorrect password. Please try again.' };
+    }
+
+    const loggedUser: User = {
+      id: match.id,
+      name: match.name,
+      email: match.email,
+      role: match.role || 'customer',
+      createdAt: match.createdAt || new Date().toISOString(),
+    };
+    saveUserSession(loggedUser, null);
+    return { success: true };
   };
 
   const login = async (email: string, password: string): Promise<{ success: boolean; error?: string }> => {
@@ -89,54 +156,17 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     const cleanPass = password.trim();
 
     try {
-      const usersStr = localStorage.getItem(USERS_STORAGE_KEY);
-      const users = usersStr ? JSON.parse(usersStr) : [];
-      
-      // Check demo accounts directly as fallback
-      if (cleanEmail === DEMO_ACCOUNTS.admin.email.toLowerCase() && cleanPass === DEMO_ACCOUNTS.admin.password) {
-        const adminUser: User = {
-          id: 'usr_demo_admin',
-          name: DEMO_ACCOUNTS.admin.name,
-          email: DEMO_ACCOUNTS.admin.email,
-          role: 'admin',
-          createdAt: new Date().toISOString(),
-        };
-        saveUserSession(adminUser);
-        return { success: true };
-      }
-
-      if (cleanEmail === DEMO_ACCOUNTS.customer.email.toLowerCase() && cleanPass === DEMO_ACCOUNTS.customer.password) {
-        const customerUser: User = {
-          id: 'usr_demo_customer',
-          name: DEMO_ACCOUNTS.customer.name,
-          email: DEMO_ACCOUNTS.customer.email,
-          role: 'customer',
-          createdAt: new Date().toISOString(),
-        };
-        saveUserSession(customerUser);
-        return { success: true };
-      }
-
-      const match = users.find((u: any) => u.email.toLowerCase() === cleanEmail);
-      if (!match) {
-        return { success: false, error: 'No account found with this email address.' };
-      }
-
-      if (match.password !== cleanPass) {
-        return { success: false, error: 'Incorrect password. Please try again.' };
-      }
-
-      const loggedUser: User = {
-        id: match.id,
-        name: match.name,
-        email: match.email,
-        role: match.role || 'customer',
-        createdAt: match.createdAt || new Date().toISOString(),
-      };
-      saveUserSession(loggedUser);
+      const data = await apiRequest<{ user: User; token: string }>('/auth/login', {
+        method: 'POST',
+        body: JSON.stringify({ email: cleanEmail, password: cleanPass }),
+      });
+      saveUserSession(data.user, data.token);
       return { success: true };
-    } catch {
-      return { success: false, error: 'Authentication failed. Please try again.' };
+    } catch (err) {
+      if (err instanceof ApiError && !err.isNetworkError) {
+        return { success: false, error: err.message };
+      }
+      return offlineLogin(cleanEmail, cleanPass);
     }
   };
 
@@ -150,55 +180,77 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
 
     try {
-      const usersStr = localStorage.getItem(USERS_STORAGE_KEY);
-      const users = usersStr ? JSON.parse(usersStr) : [];
-
-      if (users.some((u: any) => u.email.toLowerCase() === cleanEmail)) {
-        return { success: false, error: 'An account with this email already exists.' };
+      const data = await apiRequest<{ user: User; token: string }>('/auth/register', {
+        method: 'POST',
+        body: JSON.stringify({ name: cleanName, email: cleanEmail, password: cleanPass }),
+      });
+      saveUserSession(data.user, data.token);
+      return { success: true };
+    } catch (err) {
+      if (err instanceof ApiError && !err.isNetworkError) {
+        return { success: false, error: err.message };
       }
 
-      const newUserRecord = {
-        id: `usr_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`,
-        name: cleanName,
-        email: cleanEmail,
-        password: cleanPass,
-        role: 'customer' as UserRole,
-        createdAt: new Date().toISOString(),
-      };
+      try {
+        const usersStr = localStorage.getItem(USERS_STORAGE_KEY);
+        const users = usersStr ? JSON.parse(usersStr) : [];
 
-      users.push(newUserRecord);
-      localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(users));
+        if (users.some((u: { email: string }) => u.email.toLowerCase() === cleanEmail)) {
+          return { success: false, error: 'An account with this email already exists.' };
+        }
 
-      const loggedUser: User = {
-        id: newUserRecord.id,
-        name: newUserRecord.name,
-        email: newUserRecord.email,
-        role: newUserRecord.role,
-        createdAt: newUserRecord.createdAt,
-      };
+        const newUserRecord = {
+          id: `usr_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`,
+          name: cleanName,
+          email: cleanEmail,
+          password: cleanPass,
+          role: 'customer' as UserRole,
+          createdAt: new Date().toISOString(),
+        };
 
-      saveUserSession(loggedUser);
-      return { success: true };
-    } catch {
-      return { success: false, error: 'Registration failed. Please try again.' };
+        users.push(newUserRecord);
+        localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(users));
+
+        const loggedUser: User = {
+          id: newUserRecord.id,
+          name: newUserRecord.name,
+          email: newUserRecord.email,
+          role: newUserRecord.role,
+          createdAt: newUserRecord.createdAt,
+        };
+
+        saveUserSession(loggedUser, null);
+        return { success: true };
+      } catch {
+        return { success: false, error: 'Registration failed. Please try again.' };
+      }
     }
   };
 
   const logout = () => {
-    saveUserSession(null);
+    saveUserSession(null, null);
   };
 
   const loginAsDemo = async (role: 'customer' | 'admin'): Promise<User> => {
     const account = DEMO_ACCOUNTS[role];
-    const demoUser: User = {
-      id: role === 'admin' ? 'usr_demo_admin' : 'usr_demo_customer',
-      name: account.name,
-      email: account.email,
-      role: account.role,
-      createdAt: new Date().toISOString(),
-    };
-    saveUserSession(demoUser);
-    return demoUser;
+    try {
+      const data = await apiRequest<{ user: User; token: string }>('/auth/login', {
+        method: 'POST',
+        body: JSON.stringify({ email: account.email, password: account.password }),
+      });
+      saveUserSession(data.user, data.token);
+      return data.user;
+    } catch {
+      const demoUser: User = {
+        id: role === 'admin' ? 'usr_demo_admin' : 'usr_demo_customer',
+        name: account.name,
+        email: account.email,
+        role: account.role,
+        createdAt: new Date().toISOString(),
+      };
+      saveUserSession(demoUser, null);
+      return demoUser;
+    }
   };
 
   return (

@@ -1,10 +1,15 @@
 import { Request, Response, NextFunction } from 'express';
+import jwt from 'jsonwebtoken';
+import { config } from '../config';
+
+export interface JwtUserPayload {
+  id: string;
+  email: string;
+  role: 'customer' | 'admin';
+}
 
 export interface AuthenticatedRequest extends Request {
-  user?: {
-    id: string;
-    role: 'customer' | 'admin';
-  };
+  user?: JwtUserPayload;
 }
 
 export const requireAuth = (req: AuthenticatedRequest, res: Response, next: NextFunction) => {
@@ -13,24 +18,27 @@ export const requireAuth = (req: AuthenticatedRequest, res: Response, next: Next
     return res.status(401).json({ success: false, message: 'Authentication required' });
   }
 
-  // Simulated token validation or extract payload
   const token = authHeader.split(' ')[1];
   if (!token) {
     return res.status(401).json({ success: false, message: 'Invalid token' });
   }
 
-  // Set mock/decoded session user
-  req.user = {
-    id: 'user-authenticated',
-    role: token.includes('admin') ? 'admin' : 'customer',
-  };
-
-  next();
+  try {
+    const decoded = jwt.verify(token, config.jwtSecret) as JwtUserPayload;
+    req.user = {
+      id: decoded.id,
+      email: decoded.email,
+      role: decoded.role,
+    };
+    return next();
+  } catch {
+    return res.status(401).json({ success: false, message: 'Invalid or expired authentication token' });
+  }
 };
 
 export const requireAdmin = (req: AuthenticatedRequest, res: Response, next: NextFunction) => {
   if (!req.user || req.user.role !== 'admin') {
     return res.status(403).json({ success: false, message: 'Admin access required' });
   }
-  next();
+  return next();
 };
